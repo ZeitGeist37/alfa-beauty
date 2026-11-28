@@ -2045,7 +2045,7 @@
               type="button"
               data-action="open-modal"
               data-group="${escapeHtml(grp.group_id)}"
-              class="relative aspect-[4/3] w-full bg-studio overflow-hidden flex items-center justify-center text-left focus:outline-none"
+              class="relative aspect-[3/4] w-full bg-studio overflow-hidden flex items-center justify-center text-left focus:outline-none"
             >
               <img
                 src="${escapeHtml(mainPhoto)}"
@@ -2053,7 +2053,7 @@
                 loading="lazy"
                 data-fallback="${escapeHtml(activeVariant.fallbackImage)}"
                 onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-                class="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
 
               ${badgeText ? `
