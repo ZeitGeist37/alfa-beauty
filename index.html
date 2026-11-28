@@ -1,0 +1,3150 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFA Beauty — Расходные материалы для наращивания ресниц</title>
+  <meta name="description" content="ALFA Beauty — расходные материалы для лэшмейкеров: гидрогелевые патчи, щёточки, микробраши и наборы. Доставка по России и странам СНГ." />
+
+  <!-- Шрифты Inter и Manrope для чистого светлого минимализма -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            porcelain: '#FAFAF8',
+            surface: '#FFFFFF',
+            studio: '#F4F1EC',
+            hairline: '#EBE8E2',
+            charcoal: '#1E1D1B',
+            taupe: '#8C857B',
+            champagne: '#EAE3DA',
+            sage: '#EBF3EE',
+            sageText: '#2A5B41',
+          },
+          boxShadow: {
+            soft: '0 6px 28px -8px rgba(30, 29, 27, 0.07)',
+            float: '0 14px 36px -10px rgba(30, 29, 27, 0.18)',
+            modal: '0 24px 64px -16px rgba(30, 29, 27, 0.24)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-porcelain text-charcoal font-sans antialiased selection:bg-charcoal selection:text-white overflow-x-hidden pb-24 md:pb-0">
+
+  <!-- ==================== ШАПКА САЙТА (STICKY HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-porcelain/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-[74px] flex items-center justify-between gap-3 sm:gap-6">
+        <!-- Логотип -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <div class="w-9 h-9 rounded-full bg-charcoal text-white flex items-center justify-center text-xs font-display font-semibold tracking-wider transition-transform duration-200 group-hover:scale-105">
+            AB
+          </div>
+          <div class="flex flex-col">
+            <span id="brandTitleHeader" class="text-sm sm:text-base font-display font-semibold tracking-[0.2em] uppercase text-charcoal leading-none">
+              ALFA BEAUTY
+            </span>
+            <span class="hidden sm:inline-block text-[11px] text-taupe tracking-wide mt-1">
+              расходники для лэшмейкеров
+            </span>
+          </div>
+        </a>
+
+        <!-- Живой поиск (Десктоп) -->
+        <div class="hidden md:flex flex-1 max-w-lg relative">
+          <svg class="w-4 h-4 text-taupe absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInputDesktop"
+            type="text"
+            placeholder="Поиск по названию, цвету, артикулу SKU или описанию..."
+            autocomplete="off"
+            class="w-full bg-surface border border-hairline rounded-full pl-11 pr-9 py-2.5 text-sm text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-charcoal transition-colors"
+          />
+          <button
+            id="clearSearchDesktop"
+            type="button"
+            aria-label="Очистить поиск"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-studio text-taupe hover:text-charcoal flex items-center justify-center transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Правая часть: Ссылка доставки + Кнопка корзины -->
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+          <a href="#delivery" class="hidden lg:inline-flex text-xs font-medium text-taupe hover:text-charcoal transition-colors px-2 py-1">
+            Доставка РФ и СНГ
+          </a>
+
+          <button
+            id="openCartBtn"
+            type="button"
+            class="inline-flex items-center gap-2.5 bg-charcoal hover:bg-charcoal/90 active:scale-[0.98] text-white rounded-full px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium transition-all shadow-soft"
+          >
+            <span class="relative flex items-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1 11.5a1.5 1.5 0 01-1.5 1.5h-7A1.5 1.5 0 017 19.5L6 8z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2" />
+              </svg>
+              <span
+                id="headerCartCount"
+                class="hidden -top-1.5 -right-2 absolute min-w-[17px] h-[17px] px-1 rounded-full bg-champagne text-charcoal text-[10px] font-bold flex items-center justify-center tabular-nums"
+              >0</span>
+            </span>
+            <span id="headerCartTotal" class="tabular-nums">Корзина</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Живой поиск (Мобильный) -->
+      <div class="md:hidden pb-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInputMobile"
+            type="text"
+            placeholder="Найти патчи, щёточки, цвет, SKU..."
+            autocomplete="off"
+            class="w-full bg-surface border border-hairline rounded-full pl-10 pr-9 py-2.5 text-sm text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-charcoal transition-colors"
+          />
+          <button
+            id="clearSearchMobile"
+            type="button"
+            aria-label="Очистить поиск"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-studio text-taupe flex items-center justify-center"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO И ПОЛОСА ПРЕИМУЩЕСТВ ==================== -->
+  <section id="top" class="border-b border-hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full bg-champagne/60 px-3 py-1 text-[11px] font-medium text-charcoal tracking-wide mb-3.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-sageText"></span>
+            <span>Эстетичные расходники для мастеров и студий</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-display font-semibold tracking-tight text-charcoal leading-tight">
+            Расходные материалы для наращивания ресниц
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-[15px] text-taupe leading-relaxed max-w-xl">
+            Выбирайте оттенки прямо в каталоге или откройте карточку товара, чтобы рассмотреть детали, галерею и характеристики.
+          </p>
+        </div>
+
+        <!-- Компактная полоса преимуществ -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2.5">
+          <div class="inline-flex items-center gap-2 rounded-2xl bg-porcelain border border-hairline px-3.5 py-2.5 text-xs text-charcoal">
+            <svg class="w-4 h-4 text-taupe shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3V7zm11 3h4l3 3v4h-7v-7z" />
+              <circle cx="7.5" cy="17.5" r="1.5" />
+              <circle cx="17.5" cy="17.5" r="1.5" />
+            </svg>
+            <span>Доставка РФ и СНГ</span>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-2xl bg-porcelain border border-hairline px-3.5 py-2.5 text-xs text-charcoal">
+            <svg class="w-4 h-4 text-taupe shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+            <span>Сборка за 24 часа</span>
+          </div>
+          <div id="heroFreeShippingPill" class="inline-flex items-center gap-2 rounded-2xl bg-sage px-3.5 py-2.5 text-xs font-medium text-sageText">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Бесплатная доставка от 3 500 ₽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КАТАЛОГ И ФИЛЬТРЫ ==================== -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+    <!-- Панель фильтров -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <!-- Табы категорий -->
+      <div
+        id="categoryTabs"
+        role="tablist"
+        aria-label="Категории товаров"
+        class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      >
+        <!-- Рендерится из JS -->
+      </div>
+
+      <!-- Счётчик и переключатель «Только в наличии» -->
+      <div class="flex items-center justify-between md:justify-end gap-4 shrink-0">
+        <span id="catalogCounter" class="text-xs text-taupe tabular-nums">
+          Загрузка каталога...
+        </span>
+
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+          <input id="inStockToggle" type="checkbox" class="sr-only peer" />
+          <span class="relative w-9 h-5 bg-champagne rounded-full transition-colors peer-checked:bg-charcoal after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"></span>
+          <span class="text-xs font-medium text-charcoal">Только в наличии</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Уведомление об ошибке загрузки Google Таблицы (если указан URL и возникла проблема) -->
+    <div id="sheetStatusBanner" class="hidden mb-5 rounded-2xl bg-surface border border-hairline px-4 py-3 text-xs text-taupe flex items-center justify-between gap-3">
+      <span id="sheetStatusText"></span>
+      <button type="button" onclick="document.getElementById('sheetStatusBanner').classList.add('hidden')" class="text-charcoal font-medium hover:underline shrink-0">
+        Скрыть
+      </button>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Карточки товаров рендерятся через JS -->
+    </div>
+
+    <!-- Пустое состояние -->
+    <div id="emptyState" class="hidden py-16 text-center bg-surface rounded-3xl border border-hairline px-6">
+      <div class="w-12 h-12 rounded-2xl bg-studio mx-auto flex items-center justify-center text-taupe mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+        </svg>
+      </div>
+      <h3 class="text-base font-display font-semibold text-charcoal">Ничего не найдено</h3>
+      <p class="mt-1.5 text-sm text-taupe max-w-sm mx-auto">
+        Попробуйте изменить поисковый запрос, выбрать другую категорию или отключить фильтр «Только в наличии».
+      </p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-5 inline-flex items-center justify-center rounded-full bg-charcoal text-white px-5 py-2.5 text-xs font-medium hover:bg-charcoal/90 transition-colors"
+      >
+        Сбросить фильтры
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== БЛОК «ДОСТАВКА И УСЛОВИЯ» ==================== -->
+  <section id="delivery" class="border-t border-hairline bg-surface mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-taupe">Условия заказа</span>
+          <h2 class="text-xl sm:text-2xl font-display font-semibold text-charcoal mt-1">Доставка и оплата</h2>
+        </div>
+        <p class="text-sm text-taupe max-w-md">
+          Розница и мелкий опт для частных лэшмейкеров, преподавателей и студий наращивания ресниц.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-porcelain border border-hairline p-5">
+          <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center text-charcoal mb-4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 010 18M12 3a13 13 0 000 18" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-charcoal">Россия и страны СНГ</h3>
+          <p class="mt-1.5 text-xs text-taupe leading-relaxed">
+            Отправка через СДЭК, Почту России, Ozon Доставку, Яндекс Доставку и Boxberry по РФ, в Казахстан, Беларусь, Армению, Кыргызстан и Узбекистан.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-porcelain border border-hairline p-5">
+          <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center text-charcoal mb-4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-charcoal">Отправка за 24 часа</h3>
+          <p class="mt-1.5 text-xs text-taupe leading-relaxed">
+            Сверяем каждый оттенок и фасовку, бережно упаковываем тубы и патчи в защитный слой и присылаем трек-номер в мессенджер.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-porcelain border border-hairline p-5">
+          <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center text-charcoal mb-4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-charcoal">Опт и наборы</h3>
+          <p class="mt-1.5 text-xs text-taupe leading-relaxed">
+            Экономия до 20% на готовых комплектах для мастеров и студий. Индивидуальные условия при регулярных закупках.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-porcelain border border-hairline p-5">
+          <div class="w-9 h-9 rounded-xl bg-surface border border-hairline flex items-center justify-center text-charcoal mb-4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="M3 10h18" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-charcoal">Удобная оплата</h3>
+          <p class="mt-1.5 text-xs text-taupe leading-relaxed">
+            После заявки менеджер подтвердит наличие, рассчитает доставку и пришлёт реквизиты для оплаты по СБП без лишних комиссий.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="border-t border-hairline bg-porcelain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-sm font-display font-semibold tracking-[0.2em] uppercase text-charcoal">ALFA BEAUTY</div>
+        <p class="text-xs text-taupe mt-1">
+          © 2026 ALFA Beauty. Расходные материалы для наращивания ресниц.
+        </p>
+      </div>
+
+      <a
+        id="footerTelegramLink"
+        href="https://t.me/alfabeauty_shop"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-surface border border-hairline hover:border-charcoal px-4 py-2 text-xs font-medium text-charcoal transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M21.9 4.6c.2-.9-.5-1.5-1.4-1.2L2.8 10.2c-1 .4-1 1.7.1 2l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.4c.8.6 1.9.1 2.1-.8l3.5-14.7zM9.2 13.6l8.2-5.2-6.4 6.7-.3 2.9-1.5-4.4z" />
+        </svg>
+        <span id="footerTelegramLabel">Написать в Telegram</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== МОБИЛЬНАЯ ПЛАВАЮЩАЯ ПАНЕЛЬ КОРЗИНЫ ==================== -->
+  <div id="mobileCartBar" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 p-3 bg-gradient-to-t from-porcelain via-porcelain/95 to-transparent pointer-events-none">
+    <button
+      id="mobileCartBarBtn"
+      type="button"
+      class="pointer-events-auto w-full flex items-center justify-between bg-charcoal text-white rounded-2xl px-4 py-3.5 shadow-float active:scale-[0.99] transition-transform"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="mobileBarCount" class="min-w-[24px] h-6 px-1.5 rounded-full bg-white/15 text-xs font-semibold flex items-center justify-center tabular-nums">0</span>
+        <span class="text-sm font-medium">Открыть корзину</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span id="mobileBarTotal" class="text-sm font-semibold tabular-nums">0 ₽</span>
+        <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- ==================== ПОДРОБНАЯ КАРТОЧКА ТОВАРА (PRODUCT DETAIL MODAL) ==================== -->
+  <div
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalProductTitle"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 lg:p-6"
+  >
+    <!-- Затемнённый фон -->
+    <div id="productModalBackdrop" class="fixed inset-0 bg-charcoal/45 backdrop-blur-[3px] transition-opacity duration-200 opacity-0"></div>
+
+    <!-- Контейнер модального окна -->
+    <div
+      id="productModalPanel"
+      class="relative z-10 w-full max-w-5xl max-h-[94vh] sm:max-h-[90vh] bg-surface rounded-t-3xl sm:rounded-3xl shadow-modal border border-hairline overflow-hidden flex flex-col transition-all duration-200 opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+    >
+      <!-- Мобильная верхняя плашка с кнопкой закрытия -->
+      <div class="flex sm:hidden items-center justify-between px-4 py-3 border-b border-hairline bg-surface shrink-0">
+        <span id="modalMobileCategory" class="text-xs font-medium text-taupe uppercase tracking-wider"></span>
+        <button
+          id="closeProductModalMobileBtn"
+          type="button"
+          aria-label="Закрыть карточку"
+          class="w-9 h-9 rounded-full bg-studio text-charcoal flex items-center justify-center"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Кнопка закрытия (Десктоп) -->
+      <button
+        id="closeProductModalBtn"
+        type="button"
+        aria-label="Закрыть карточку"
+        class="hidden sm:flex absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-surface/90 hover:bg-studio border border-hairline text-taupe hover:text-charcoal items-center justify-center transition-colors shadow-soft"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <!-- Основное содержимое: на десктопе 2 колонки, на мобильных единый скролл -->
+      <div class="flex-1 overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-0">
+        <!-- ЛЕВАЯ КОЛОНКА: ГАЛЕРЕЯ ФОТОГРАФИЙ -->
+        <div class="lg:col-span-6 bg-porcelain lg:border-r border-hairline p-4 sm:p-6 flex flex-col justify-between lg:overflow-y-auto">
+          <div>
+            <!-- Сцена главного фото -->
+            <div
+              id="modalGalleryStage"
+              class="relative aspect-[4/3] sm:aspect-square lg:aspect-[4/3] w-full rounded-2xl bg-studio border border-hairline overflow-hidden group select-none"
+            >
+              <img
+                id="modalMainImage"
+                src=""
+                alt=""
+                class="w-full h-full object-contain p-3 sm:p-5 cursor-zoom-in transition-opacity duration-200"
+              />
+
+              <!-- Стрелка «Назад» -->
+              <button
+                id="modalGalleryPrev"
+                type="button"
+                aria-label="Предыдущее фото"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface/90 hover:bg-surface border border-hairline text-charcoal flex items-center justify-center shadow-soft transition-all active:scale-95"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <!-- Стрелка «Вперёд» -->
+              <button
+                id="modalGalleryNext"
+                type="button"
+                aria-label="Следующее фото"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface/90 hover:bg-surface border border-hairline text-charcoal flex items-center justify-center shadow-soft transition-all active:scale-95"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <!-- Индикатор слайда (1 / 3) -->
+              <div
+                id="modalSlideCounter"
+                class="hidden absolute bottom-3 left-3 rounded-full bg-charcoal/80 text-white px-2.5 py-1 text-[11px] font-medium tabular-nums backdrop-blur-sm"
+              >
+                1 / 3
+              </div>
+
+              <!-- Кнопка увеличения (Lightbox) -->
+              <button
+                id="modalZoomBtn"
+                type="button"
+                aria-label="Открыть фото крупно"
+                class="absolute bottom-3 right-3 rounded-full bg-surface/90 hover:bg-surface border border-hairline text-charcoal px-3 py-1.5 text-[11px] font-medium inline-flex items-center gap-1.5 shadow-soft transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7" />
+                  <path stroke-linecap="round" d="M20 20l-3.5-3.5M11 8v6M8 11h6" />
+                </svg>
+                <span>Увеличить</span>
+              </button>
+            </div>
+
+            <!-- Лента миниатюр -->
+            <div
+              id="modalThumbnails"
+              class="mt-3.5 flex items-center gap-2.5 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            >
+              <!-- Миниатюры рендерятся из JS -->
+            </div>
+          </div>
+
+          <p class="hidden lg:block mt-4 text-[11px] text-taupe text-center">
+            Листайте фото стрелками ← / → на клавиатуре или кликните по фото для увеличения
+          </p>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: ИНФОРМАЦИЯ, ОТТЕНКИ, ОПИСАНИЕ И ХАРАКТЕРИСТИКИ -->
+        <div class="lg:col-span-6 p-5 sm:p-7 lg:pr-14 lg:overflow-y-auto space-y-6">
+          <!-- Мета-строка: категория, наличие, SKU -->
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span id="modalCategoryBadge" class="rounded-full bg-champagne/70 text-charcoal px-2.5 py-1 text-[11px] font-medium"></span>
+              <span id="modalStockBadge" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium"></span>
+              <span id="modalSkuBadge" class="text-[11px] font-mono text-taupe ml-auto sm:ml-0"></span>
+            </div>
+
+            <h2 id="modalProductTitle" class="text-xl sm:text-2xl font-display font-semibold text-charcoal leading-snug"></h2>
+
+            <!-- Цена -->
+            <div class="mt-3 flex items-baseline gap-2.5">
+              <span id="modalPrice" class="text-2xl sm:text-[26px] font-display font-semibold text-charcoal tabular-nums"></span>
+              <span id="modalOldPrice" class="hidden text-sm text-taupe line-through tabular-nums"></span>
+            </div>
+          </div>
+
+          <!-- Блок выбора оттенка / варианта -->
+          <div class="pt-5 border-t border-hairline">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="text-xs text-taupe">
+                Оттенок: <span id="modalSelectedColorName" class="text-charcoal font-semibold"></span>
+              </div>
+              <span id="modalVariantsCount" class="text-[11px] text-taupe tabular-nums"></span>
+            </div>
+
+            <div id="modalSwatchesList" class="flex flex-wrap gap-2">
+              <!-- Свотчи рендерятся через JS -->
+            </div>
+          </div>
+
+          <!-- Управление корзиной в модальном окне -->
+          <div class="space-y-2.5">
+            <div id="modalCartControls">
+              <!-- Кнопка «В корзину» или степпер − N + -->
+            </div>
+
+            <!-- Сводка по всем оттенкам этой модели в корзине -->
+            <div
+              id="modalGroupCartSummary"
+              class="hidden rounded-2xl bg-porcelain border border-hairline px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+            >
+              <span id="modalGroupCartSummaryText" class="text-charcoal"></span>
+              <button
+                id="modalOpenCartQuickBtn"
+                type="button"
+                class="font-semibold text-charcoal underline underline-offset-2 hover:opacity-80 shrink-0"
+              >
+                В корзину →
+              </button>
+            </div>
+          </div>
+
+          <!-- Описание товара -->
+          <div id="modalDescriptionSection" class="pt-5 border-t border-hairline">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-taupe mb-2.5">Описание</h3>
+            <div id="modalDescriptionBody" class="text-sm text-charcoal/90 leading-relaxed space-y-2.5">
+              <!-- Абзацы из description -->
+            </div>
+          </div>
+
+          <!-- Таблица характеристик -->
+          <div id="modalSpecsSection" class="pt-5 border-t border-hairline">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-taupe mb-3">Характеристики</h3>
+            <div class="rounded-2xl border border-hairline overflow-hidden">
+              <dl id="modalSpecsTable" class="divide-y divide-hairline text-xs sm:text-sm">
+                <!-- Строки Параметр — Значение из specs -->
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО (LIGHTBOX ZOOM) ==================== -->
+  <div
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Увеличенный просмотр фотографии"
+    class="hidden fixed inset-0 z-[70] bg-charcoal/92 backdrop-blur-sm flex flex-col"
+  >
+    <!-- Верхняя панель Lightbox -->
+    <div class="flex items-center justify-between px-4 sm:px-6 py-4 text-white shrink-0">
+      <div class="min-w-0">
+        <div id="lightboxCaption" class="text-sm font-medium truncate"></div>
+        <div id="lightboxCounter" class="text-xs text-white/65 tabular-nums mt-0.5"></div>
+      </div>
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        aria-label="Закрыть просмотр"
+        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Область увеличенного фото -->
+    <div id="lightboxStage" class="flex-1 relative flex items-center justify-center p-4 sm:p-10 min-h-0 select-none">
+      <button
+        id="lightboxPrevBtn"
+        type="button"
+        aria-label="Предыдущее фото"
+        class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <img
+        id="lightboxImage"
+        src=""
+        alt=""
+        class="max-w-full max-h-full object-contain rounded-2xl bg-studio p-2 sm:p-4 shadow-2xl"
+      />
+
+      <button
+        id="lightboxNextBtn"
+        type="button"
+        aria-label="Следующее фото"
+        class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ВЫДВИЖНАЯ КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА (DRAWER) ==================== -->
+  <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-[2px] transition-opacity"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-hidden="true"
+    aria-label="Корзина и оформление заказа"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-surface shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Шапка корзины -->
+    <div class="px-5 py-4 border-b border-hairline flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <button
+          id="backToCartBtn"
+          type="button"
+          aria-label="Назад к корзине"
+          class="hidden w-8 h-8 rounded-full hover:bg-studio flex items-center justify-center text-charcoal transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2 id="drawerTitle" class="text-base font-display font-semibold text-charcoal">Корзина</h2>
+        <span id="drawerCountBadge" class="text-xs text-taupe tabular-nums"></span>
+      </div>
+
+      <button
+        id="closeCartBtn"
+        type="button"
+        aria-label="Закрыть корзину"
+        class="w-9 h-9 rounded-full hover:bg-studio flex items-center justify-center text-taupe hover:text-charcoal transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Прогресс-бар бесплатной доставки -->
+    <div id="freeShippingBox" class="px-5 py-3 bg-porcelain border-b border-hairline shrink-0">
+      <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+        <span id="freeShippingText" class="text-charcoal font-medium"></span>
+        <span id="freeShippingPercent" class="text-taupe tabular-nums"></span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-champagne overflow-hidden">
+        <div id="freeShippingBar" class="h-full rounded-full bg-charcoal transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 1: СПИСОК ТОВАРОВ В КОРЗИНЕ -->
+    <div id="cartView" class="flex-1 flex flex-col min-h-0">
+      <div id="cartItemsList" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <!-- Позиции корзины рендерятся через JS -->
+      </div>
+
+      <div id="cartFooter" class="border-t border-hairline px-5 py-4 bg-surface shrink-0 space-y-3">
+        <div class="flex items-center justify-between text-xs text-taupe">
+          <button id="clearCartBtn" type="button" class="hover:text-charcoal transition-colors underline underline-offset-2">
+            Очистить корзину
+          </button>
+          <span id="cartTotalQtyLabel" class="tabular-nums"></span>
+        </div>
+
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm text-taupe">Итого без доставки</span>
+          <span id="cartSubtotalAmount" class="text-xl font-display font-semibold text-charcoal tabular-nums">0 ₽</span>
+        </div>
+
+        <button
+          id="goToCheckoutBtn"
+          type="button"
+          class="w-full rounded-2xl bg-charcoal hover:bg-charcoal/90 active:scale-[0.99] text-white py-3.5 px-5 text-sm font-medium transition-all"
+        >
+          Перейти к оформлению
+        </button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 2: ФОРМА ОФОРМЛЕНИЯ ЗАКАЗА -->
+    <div id="checkoutView" class="hidden flex-1 flex flex-col min-h-0">
+      <form id="checkoutForm" class="flex-1 flex flex-col min-h-0" novalidate>
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+          <!-- Сводка заказа -->
+          <div class="rounded-2xl bg-porcelain border border-hairline px-4 py-3 flex items-center justify-between text-xs">
+            <span id="checkoutSummaryCount" class="text-taupe"></span>
+            <span id="checkoutSummaryTotal" class="font-semibold text-charcoal tabular-nums text-sm"></span>
+          </div>
+
+          <!-- Имя и фамилия -->
+          <div>
+            <label for="customerName" class="block text-xs font-medium text-charcoal mb-1.5">
+              Имя и фамилия <span class="text-taupe">*</span>
+            </label>
+            <input
+              id="customerName"
+              name="fullName"
+              type="text"
+              required
+              placeholder="Например, Анна Смирнова"
+              class="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:outline-none focus:border-charcoal transition-colors"
+            />
+          </div>
+
+          <!-- Телефон -->
+          <div>
+            <label for="customerPhone" class="block text-xs font-medium text-charcoal mb-1.5">
+              Телефон <span class="text-taupe">*</span>
+            </label>
+            <input
+              id="customerPhone"
+              name="phone"
+              type="tel"
+              required
+              placeholder="+7 (999) 123-45-67"
+              class="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:outline-none focus:border-charcoal transition-colors"
+            />
+          </div>
+
+          <!-- Контакт в Telegram или ВКонтакте -->
+          <div>
+            <label for="customerMessenger" class="block text-xs font-medium text-charcoal mb-1.5">
+              Контакт в Telegram или ВКонтакте <span class="text-taupe">*</span>
+            </label>
+            <input
+              id="customerMessenger"
+              name="messenger"
+              type="text"
+              required
+              placeholder="@anna_lash или vk.com/anna_lash"
+              class="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:outline-none focus:border-charcoal transition-colors"
+            />
+          </div>
+
+          <!-- Страна доставки -->
+          <div>
+            <label for="customerCountry" class="block text-xs font-medium text-charcoal mb-1.5">
+              Страна доставки <span class="text-taupe">*</span>
+            </label>
+            <select
+              id="customerCountry"
+              name="country"
+              class="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
+            >
+              <option value="Россия">Россия</option>
+              <option value="Казахстан">Казахстан</option>
+              <option value="Беларусь">Беларусь</option>
+              <option value="Армения">Армения</option>
+              <option value="Кыргызстан">Кыргызстан</option>
+              <option value="Узбекистан">Узбекистан</option>
+              <option value="Другая страна СНГ">Другая страна СНГ</option>
+            </select>
+          </div>
+
+          <!-- Служба доставки -->
+          <div>
+            <span class="block text-xs font-medium text-charcoal mb-2">
+              Служба доставки <span class="text-taupe">*</span>
+            </span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryService" value="СДЭК" checked class="sr-only peer" />
+                <span class="flex items-center justify-center text-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-charcoal peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-white transition-all">
+                  СДЭК
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryService" value="Почта России" class="sr-only peer" />
+                <span class="flex items-center justify-center text-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-charcoal peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-white transition-all">
+                  Почта России
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryService" value="Ozon Доставка" class="sr-only peer" />
+                <span class="flex items-center justify-center text-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-charcoal peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-white transition-all">
+                  Ozon Доставка
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryService" value="Яндекс Доставка" class="sr-only peer" />
+                <span class="flex items-center justify-center text-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-charcoal peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-white transition-all">
+                  Яндекс Доставка
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryService" value="Boxberry" class="sr-only peer" />
+                <span class="flex items-center justify-center text-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-charcoal peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-white transition-all">
+                  Boxberry
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryService" value="Самовывоз" class="sr-only peer" />
+                <span class="flex items-center justify-center text-center rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-charcoal peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-white transition-all">
+                  Самовывоз
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Город и адрес / ПВЗ -->
+          <div>
+            <label for="customerAddress" class="block text-xs font-medium text-charcoal mb-1.5">
+              Город и адрес / ПВЗ <span class="text-taupe">*</span>
+            </label>
+            <input
+              id="customerAddress"
+              name="address"
+              type="text"
+              required
+              placeholder="г. Казань, ПВЗ СДЭК ул. Баумана, 15"
+              class="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:outline-none focus:border-charcoal transition-colors"
+            />
+          </div>
+
+          <!-- Комментарий к заказу -->
+          <div>
+            <label for="customerComment" class="block text-xs font-medium text-charcoal mb-1.5">
+              Комментарий к заказу <span class="text-taupe font-normal">(необязательно)</span>
+            </label>
+            <textarea
+              id="customerComment"
+              name="comment"
+              rows="2"
+              placeholder="Пожелания по оттенкам или времени связи..."
+              class="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-taupe/60 focus:outline-none focus:border-charcoal transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Ошибки валидации -->
+          <div id="checkoutError" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700"></div>
+        </div>
+
+        <!-- Кнопка отправки -->
+        <div class="border-t border-hairline px-5 py-4 bg-surface shrink-0">
+          <button
+            id="submitOrderBtn"
+            type="submit"
+            class="w-full rounded-2xl bg-charcoal hover:bg-charcoal/90 active:scale-[0.99] disabled:opacity-60 text-white py-3.5 px-5 text-sm font-medium transition-all flex items-center justify-center gap-2"
+          >
+            <span id="submitOrderLabel">Оформить заказ</span>
+          </button>
+          <p class="mt-2 text-[11px] text-center text-taupe">
+            Подтвердим наличие и рассчитаем доставку в мессенджере
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <!-- ЭКРАН 3: УСПЕШНОЕ ОФОРМЛЕНИЕ ЗАКАЗА -->
+    <div id="successView" class="hidden flex-1 flex flex-col min-h-0">
+      <div class="flex-1 overflow-y-auto px-5 py-6 space-y-5">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full bg-sage text-sageText mx-auto flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-display font-semibold text-charcoal">Заказ оформлен</h3>
+          <p class="text-xs text-taupe mt-1">
+            Номер заказа: <span id="successOrderId" class="font-semibold text-charcoal font-mono"></span>
+          </p>
+        </div>
+
+        <!-- Детали заказа -->
+        <div id="successSummaryCard" class="rounded-2xl bg-porcelain border border-hairline p-4 text-xs space-y-2.5"></div>
+
+        <!-- Демо-режим и превью payload -->
+        <div id="demoModeBlock" class="hidden rounded-2xl bg-studio border border-hairline p-3.5 space-y-2.5">
+          <div class="text-[11px] text-taupe leading-relaxed">
+            <strong class="text-charcoal font-semibold">Тестовый режим:</strong> параметр <code class="bg-surface px-1 py-0.5 rounded text-charcoal">APPS_SCRIPT_WEBHOOK_URL</code> пока пуст, поэтому заказ не отправлен на сервер. Ниже — готовый JSON payload, который будет уходить в вашу Google Таблицу и Telegram.
+          </div>
+          <details class="text-[11px]">
+            <summary class="cursor-pointer font-medium text-charcoal hover:underline select-none">
+              Показать превью payload заказа (JSON)
+            </summary>
+            <pre id="demoPayloadPreview" class="mt-2 p-2.5 rounded-xl bg-surface border border-hairline text-[10px] font-mono text-charcoal overflow-x-auto max-h-44"></pre>
+          </details>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="space-y-2.5">
+          <button
+            id="copyOrderBtn"
+            type="button"
+            class="w-full rounded-xl border border-hairline bg-surface hover:border-charcoal py-3 px-4 text-xs font-medium text-charcoal transition-colors flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <span id="copyOrderBtnText">Скопировать текст заказа для Telegram</span>
+          </button>
+
+          <a
+            id="successTelegramLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full rounded-xl bg-charcoal hover:bg-charcoal/90 py-3 px-4 text-xs font-medium text-white transition-colors flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21.9 4.6c.2-.9-.5-1.5-1.4-1.2L2.8 10.2c-1 .4-1 1.7.1 2l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.4c.8.6 1.9.1 2.1-.8l3.5-14.7zM9.2 13.6l8.2-5.2-6.4 6.7-.3 2.9-1.5-4.4z" />
+            </svg>
+            Отправить заказ в Telegram
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-hairline px-5 py-4 bg-surface shrink-0">
+        <button
+          id="backToShopBtn"
+          type="button"
+          class="w-full rounded-2xl bg-studio hover:bg-champagne text-charcoal py-3 px-5 text-sm font-medium transition-colors"
+        >
+          Вернуться в каталог
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ (TOAST) ==================== -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="fixed top-20 right-4 z-[80] pointer-events-none flex flex-col gap-2 max-w-xs"
+  ></div>
+
+  <!-- ==================== СКРИПТ ПРИЛОЖЕНИЯ ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * КОНФИГУРАЦИЯ МАГАЗИНА ALFA BEAUTY
+     * =========================================================================
+     * GOOGLE_SHEET_CSV_URL:
+     *   Ссылка на опубликованную в формате CSV Google Таблицу.
+     *   Поддерживаемые столбцы:
+     *   group_id, sku, category, name, color_name, color_hex, price, in_stock,
+     *   images (разделитель ';'), description, specs ('Параметр: Значение; ...')
+     *   Если оставить пустым '', автоматически загружается встроенный демо-каталог.
+     *
+     * APPS_SCRIPT_WEBHOOK_URL:
+     *   URL развёрнутого веб-приложения Google Apps Script для записи заказов
+     *   в Google Таблицу и отправки уведомлений в Telegram.
+     *   Если оставить пустым '', оформление работает в тестовом режиме с превью payload.
+     */
+    const CONFIG = {
+      SHOP_NAME: 'ALFA Beauty',
+      GOOGLE_SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQPb6yO_Y_05EbmIgVuzOjBuBtpS9Tp1d0llMgM0ctPjK3foy9afoZkb4sc3NT9VVI9bDg5V7sQ9KAn/pub?gid=0&single=true&output=csv',
+      APPS_SCRIPT_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbzB6m5dCEilUCYImWHUXjOicYAqro--VKT7v6RSuQavjxYNfX-6QI5YiLjbT0s7u3bO/exec',
+      FREE_SHIPPING_THRESHOLD: 3500,
+      CURRENCY: '₽',
+      SUPPORT_TELEGRAM: '@alfabeauty_shop',
+      STORAGE_KEY: 'alfa_beauty_cart_v2',
+    };
+
+    /**
+     * =========================================================================
+     * ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatPrice(value) {
+      return (Number(value) || 0).toLocaleString('ru-RU') + ' ' + CONFIG.CURRENCY;
+    }
+
+    function isLightHex(hex) {
+      const clean = String(hex || '#FFFFFF').replace('#', '');
+      if (clean.length !== 6) return false;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.82;
+    }
+
+    function pluralize(count, one, few, many) {
+      const mod10 = count % 10;
+      const mod100 = count % 100;
+      if (mod10 === 1 && mod100 !== 11) return one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+      return many;
+    }
+
+    function getTelegramUsername() {
+      return String(CONFIG.SUPPORT_TELEGRAM || '').replace(/^@/, '').trim();
+    }
+
+    /**
+     * Надёжное копирование текста в буфер обмена (работает внутри iframe)
+     */
+    function copyTextToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err) {
+        console.error('Ошибка копирования:', err);
+        return false;
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-charcoal text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-float transition-all duration-300 opacity-0 translate-y-2';
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-1');
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    /**
+     * =========================================================================
+     * ГЕНЕРАТОР МИНИМАЛИСТИЧНЫХ СТУДИЙНЫХ SVG DATA-URI (UTF-8, БЕЗ BASE64)
+     * Формирует 3 ракурса для каждого демо-оттенка:
+     *   1) Общий вид (overview)
+     *   2) Макро / Детали (macro)
+     *   3) Упаковка / Состав (pack)
+     * Также используется как безопасный fallback при ошибке загрузки внешнего фото.
+     * =========================================================================
+     */
+    function svgToDataUri(svgMarkup) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup.replace(/\s+/g, ' ').trim());
+    }
+
+    function buildStudioAngleSvg(visualType, angle, colorHex, labelText, packShort) {
+      const hex = /^#[0-9A-Fa-f]{6}$/.test(colorHex || '') ? colorHex : '#DDD5CA';
+      const light = isLightHex(hex);
+      const stroke = light ? '#C8C1B6' : 'rgba(30,29,27,0.16)';
+      const innerLine = light ? '#9E978D' : '#FFFFFF';
+      const safeLabel = escapeHtml((labelText || '').slice(0, 26));
+      const safePack = escapeHtml((packShort || 'ALFA').slice(0, 20));
+
+      let centerArt = '';
+
+      if (angle === 'overview') {
+        if (visualType === 'patch' || visualType === 'patch-scale') {
+          const marks = visualType === 'patch-scale'
+            ? `<g stroke="#5F5A53" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
+                 <path d="M136 226 l3 -12 M166 233 l1 -14 M198 235 l0 -14 M230 233 l-1 -14 M260 225 l-3 -12"/>
+                 <text x="198" y="252" text-anchor="middle" font-size="11" fill="#5F5A53" font-family="Inter, sans-serif">8 · 9 · 10 · 11 · 12</text>
+               </g>`
+            : '';
+          centerArt = `
+            <ellipse cx="200" cy="282" rx="115" ry="12" fill="#1E1D1B" opacity="0.06"/>
+            <path d="M92 142 C125 108, 224 108, 286 138 C306 148, 302 174, 272 188 C222 208, 130 200, 92 170 C78 159, 78 151, 92 142 Z"
+              fill="${hex}" stroke="${stroke}" stroke-width="2" opacity="0.52" transform="translate(14 -24)"/>
+            <path d="M84 182 C122 148, 228 148, 294 178 C316 188, 312 222, 278 238 C224 260, 126 252, 86 216 C70 202, 70 192, 84 182 Z"
+              fill="${hex}" stroke="${stroke}" stroke-width="2.2"/>
+            <path d="M116 180 C158 164, 228 166, 272 184" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="${light ? '0.9' : '0.35'}"/>
+            ${marks}`;
+        } else if (visualType === 'brush' || visualType === 'brush-silicone' || visualType === 'brush-glitter') {
+          const head = visualType === 'brush-silicone'
+            ? `<rect x="-9" y="-92" width="18" height="48" rx="9" fill="${hex}" stroke="${stroke}" stroke-width="1.6"/>
+               <path d="M-8 -82 h16 M-8 -72 h16 M-8 -62 h16 M-8 -52 h16" stroke="${innerLine}" stroke-width="1.6" opacity="0.65"/>`
+            : `<ellipse cx="0" cy="-68" rx="11" ry="27" fill="${hex}" stroke="${stroke}" stroke-width="1.6"/>
+               <path d="M-9 -80 l18 4 M-10 -70 l20 4 M-10 -60 l20 4 M-8 -50 l16 3" stroke="${innerLine}" stroke-width="1.6" opacity="0.55"/>`;
+          const handleColor = visualType === 'brush-glitter' ? hex : '#232220';
+          const glitter = visualType === 'brush-glitter'
+            ? `<circle cx="0" cy="-14" r="2" fill="#FFF" opacity="0.9"/><circle cx="-1.5" cy="14" r="1.8" fill="#FFF" opacity="0.85"/><circle cx="2" cy="40" r="2.2" fill="#FFF" opacity="0.9"/><circle cx="-1" cy="68" r="1.8" fill="#FFF" opacity="0.8"/>`
+            : '';
+          centerArt = `
+            <ellipse cx="200" cy="288" rx="102" ry="11" fill="#1E1D1B" opacity="0.06"/>
+            <g transform="translate(150 182) rotate(-18)">
+              <rect x="-4.5" y="-38" width="9" height="132" rx="4.5" fill="${handleColor}" opacity="0.88" stroke="${stroke}" stroke-width="0.9"/>
+              ${glitter}${head}
+            </g>
+            <g transform="translate(250 182) rotate(18)">
+              <rect x="-4.5" y="-38" width="9" height="132" rx="4.5" fill="${handleColor}" opacity="0.88" stroke="${stroke}" stroke-width="0.9"/>
+              ${glitter}${head}
+            </g>
+            <g transform="translate(200 176)">
+              <rect x="-5" y="-38" width="10" height="140" rx="5" fill="${handleColor}" stroke="${stroke}" stroke-width="1"/>
+              ${glitter}${head}
+            </g>`;
+        } else if (visualType === 'micro-tube' || visualType === 'micro-zip') {
+          if (visualType === 'micro-zip') {
+            centerArt = `
+              <ellipse cx="200" cy="292" rx="96" ry="10" fill="#1E1D1B" opacity="0.06"/>
+              <rect x="116" y="72" width="168" height="208" rx="22" fill="#FFFFFF" fill-opacity="0.86" stroke="#D7D2C9" stroke-width="2.2"/>
+              <line x1="120" y1="100" x2="280" y2="100" stroke="#D7D2C9" stroke-width="2"/>
+              <line x1="120" y1="107" x2="280" y2="107" stroke="#EBE8E2" stroke-width="1.5"/>
+              <g transform="translate(158 196) rotate(-7)"><rect x="-3.5" y="-68" width="7" height="128" rx="3.5" fill="${hex}" stroke="${stroke}" stroke-width="1"/><circle cx="0" cy="-72" r="6" fill="#FFFFFF" stroke="#C7C0B7" stroke-width="1.4"/></g>
+              <g transform="translate(186 196) rotate(-2)"><rect x="-3.5" y="-72" width="7" height="132" rx="3.5" fill="${hex}" stroke="${stroke}" stroke-width="1"/><circle cx="0" cy="-76" r="6" fill="#FFFFFF" stroke="#C7C0B7" stroke-width="1.4"/></g>
+              <g transform="translate(214 196) rotate(3)"><rect x="-3.5" y="-70" width="7" height="130" rx="3.5" fill="${hex}" stroke="${stroke}" stroke-width="1"/><circle cx="0" cy="-74" r="6" fill="#FFFFFF" stroke="#C7C0B7" stroke-width="1.4"/></g>
+              <g transform="translate(242 198) rotate(8)"><rect x="-3.5" y="-64" width="7" height="124" rx="3.5" fill="${hex}" stroke="${stroke}" stroke-width="1"/><circle cx="0" cy="-68" r="6" fill="#FFFFFF" stroke="#C7C0B7" stroke-width="1.4"/></g>
+              <rect x="144" y="216" width="112" height="40" rx="10" fill="#FAFAF8" stroke="#EBE8E2" stroke-width="1.5"/>
+              <text x="200" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="#1E1D1B" font-family="Inter, sans-serif">100 PCS</text>`;
+          } else {
+            centerArt = `
+              <ellipse cx="200" cy="292" rx="82" ry="10" fill="#1E1D1B" opacity="0.06"/>
+              <rect x="144" y="92" width="112" height="188" rx="18" fill="#FFFFFF" fill-opacity="0.88" stroke="#D7D2C9" stroke-width="2.2"/>
+              <g>
+                <rect x="164" y="122" width="8" height="140" rx="4" fill="${hex}" stroke="${stroke}" stroke-width="0.9"/><circle cx="168" cy="117" r="5.5" fill="#FFF" stroke="#C9C2B8" stroke-width="1.4"/>
+                <rect x="184" y="114" width="8" height="148" rx="4" fill="${hex}" stroke="${stroke}" stroke-width="0.9"/><circle cx="188" cy="109" r="5.5" fill="#FFF" stroke="#C9C2B8" stroke-width="1.4"/>
+                <rect x="204" y="118" width="8" height="144" rx="4" fill="${hex}" stroke="${stroke}" stroke-width="0.9"/><circle cx="208" cy="113" r="5.5" fill="#FFF" stroke="#C9C2B8" stroke-width="1.4"/>
+                <rect x="224" y="126" width="8" height="136" rx="4" fill="${hex}" stroke="${stroke}" stroke-width="0.9"/><circle cx="228" cy="121" r="5.5" fill="#FFF" stroke="#C9C2B8" stroke-width="1.4"/>
+              </g>
+              <rect x="140" y="68" width="120" height="30" rx="9" fill="${hex}" stroke="${stroke}" stroke-width="2"/>
+              <rect x="164" y="204" width="72" height="32" rx="8" fill="#FAFAF8" stroke="#EBE8E2" stroke-width="1.4"/>
+              <text x="200" y="224" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#1E1D1B" font-family="Inter, sans-serif">ALFA</text>`;
+          }
+        } else {
+          // Набор
+          centerArt = `
+            <ellipse cx="200" cy="288" rx="124" ry="12" fill="#1E1D1B" opacity="0.06"/>
+            <rect x="78" y="108" width="244" height="162" rx="24" fill="#FFFFFF" stroke="#DCD7CE" stroke-width="2.2"/>
+            <rect x="78" y="108" width="244" height="44" rx="24" fill="${hex}" stroke="${stroke}" stroke-width="1.6"/>
+            <rect x="78" y="132" width="244" height="20" fill="${hex}"/>
+            <path d="M110 198 C132 178, 178 178, 202 194 C212 200, 208 218, 192 226 C168 236, 126 232, 110 212 Z" fill="${hex}" stroke="${stroke}" stroke-width="1.8" opacity="0.92"/>
+            <rect x="228" y="172" width="32" height="72" rx="8" fill="#FAFAF8" stroke="#D7D2C9" stroke-width="1.8"/>
+            <rect x="228" y="168" width="32" height="14" rx="5" fill="${hex}" stroke="${stroke}" stroke-width="1.4"/>
+            <g transform="translate(284 208) rotate(8)">
+              <rect x="-3.2" y="-16" width="6.4" height="48" rx="3.2" fill="#232220"/>
+              <ellipse cx="0" cy="-28" rx="6.5" ry="15" fill="${hex}" stroke="${stroke}" stroke-width="1.4"/>
+            </g>
+            <text x="200" y="136" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2.4" fill="${light ? '#1E1D1B' : '#FFFFFF'}" font-family="Inter, sans-serif">ALFA BEAUTY SET</text>`;
+        }
+      } else if (angle === 'macro') {
+        // Ракурс 2: Макро-деталь внутри эстетичной лупы + выноски
+        let detailShape = '';
+        if (visualType.startsWith('patch')) {
+          detailShape = `
+            <path d="M126 186 C158 148, 240 148, 276 180 C288 190, 282 216, 256 226 C214 242, 152 234, 126 206 Z" fill="${hex}" stroke="${stroke}" stroke-width="2.2"/>
+            <path d="M150 184 C180 170, 232 172, 260 188" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="${light ? '0.95' : '0.45'}"/>
+            <circle cx="242" cy="198" r="18" fill="#FFFFFF" fill-opacity="0.35" stroke="${innerLine}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+        } else if (visualType.startsWith('brush')) {
+          detailShape = `
+            <g transform="translate(200 190) rotate(-32)">
+              <rect x="-7" y="14" width="14" height="72" rx="7" fill="${visualType === 'brush-glitter' ? hex : '#232220'}" stroke="${stroke}" stroke-width="1.2"/>
+              <ellipse cx="0" cy="-28" rx="22" ry="48" fill="${hex}" stroke="${stroke}" stroke-width="2"/>
+              <path d="M-19 -54 l38 8 M-21 -38 l42 8 M-21 -22 l42 8 M-20 -6 l40 8 M-16 10 l32 6" stroke="${innerLine}" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+            </g>`;
+        } else if (visualType.startsWith('micro')) {
+          detailShape = `
+            <g transform="translate(200 188) rotate(-35)">
+              <rect x="-10" y="12" width="20" height="78" rx="10" fill="${hex}" stroke="${stroke}" stroke-width="1.8"/>
+              <rect x="-5" y="-12" width="10" height="28" rx="5" fill="${hex}" stroke="${stroke}" stroke-width="1.4"/>
+              <circle cx="0" cy="-32" r="24" fill="#FFFFFF" stroke="#C9C2B8" stroke-width="2.2"/>
+              <circle cx="0" cy="-32" r="16" fill="#F4F1EC" stroke="#DCD6CC" stroke-width="1.2" stroke-dasharray="3 3"/>
+            </g>`;
+        } else {
+          detailShape = `
+            <rect x="136" y="132" width="128" height="112" rx="20" fill="${hex}" fill-opacity="0.22" stroke="${stroke}" stroke-width="1.8"/>
+            <circle cx="176" cy="188" r="26" fill="${hex}" stroke="${stroke}" stroke-width="2"/>
+            <rect x="214" y="158" width="26" height="60" rx="8" fill="#FFFFFF" stroke="#D2CCC2" stroke-width="1.8"/>
+            <rect x="214" y="154" width="26" height="14" rx="5" fill="${hex}" stroke="${stroke}" stroke-width="1.4"/>`;
+        }
+
+        centerArt = `
+          <circle cx="200" cy="184" r="106" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="2"/>
+          <circle cx="200" cy="184" r="94" fill="#FAFAF8" stroke="#EAE6DF" stroke-width="1.2" stroke-dasharray="5 5"/>
+          ${detailShape}
+          <line x1="274" y1="112" x2="314" y2="88" stroke="#8C857B" stroke-width="1.2"/>
+          <circle cx="274" cy="112" r="3.5" fill="#1E1D1B"/>
+          <rect x="292" y="66" width="84" height="24" rx="12" fill="#FFFFFF" stroke="#EBE8E2"/>
+          <text x="334" y="82" text-anchor="middle" font-size="10" font-weight="600" fill="#1E1D1B" font-family="Inter, sans-serif">МАКРО ×4</text>`;
+      } else {
+        // Ракурс 3: Упаковка и карточка комплектации
+        centerArt = `
+          <ellipse cx="200" cy="296" rx="108" ry="10" fill="#1E1D1B" opacity="0.06"/>
+          <rect x="104" y="72" width="192" height="214" rx="22" fill="#FFFFFF" stroke="#DDD8CF" stroke-width="2"/>
+          <rect x="104" y="72" width="192" height="58" rx="22" fill="#1E1D1B"/>
+          <rect x="104" y="106" width="192" height="24" fill="#1E1D1B"/>
+          <text x="200" y="106" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#FFFFFF" font-family="Manrope, sans-serif">ALFA BEAUTY</text>
+          <circle cx="200" cy="176" r="28" fill="${hex}" stroke="${stroke}" stroke-width="2"/>
+          <text x="200" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#1E1D1B" font-family="Inter, sans-serif">${safePack}</text>
+          <text x="200" y="248" text-anchor="middle" font-size="10.5" fill="#8C857B" font-family="Inter, sans-serif">Контроль качества · Оригинал</text>
+          <rect x="148" y="262" width="104" height="10" rx="5" fill="#F4F1EC"/>`;
+      }
+
+      const angleBadge = angle === 'overview' ? 'ОБЩИЙ ВИД' : angle === 'macro' ? 'ДЕТАЛИ / МАКРО' : 'УПАКОВКА';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" fill="none">
+          <rect width="400" height="340" fill="#F4F1EC"/>
+          <rect x="18" y="18" width="96" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.88" stroke="#EBE8E2"/>
+          <text x="66" y="34" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8C857B" font-family="Inter, sans-serif">${angleBadge}</text>
+          ${centerArt}
+          <rect x="110" y="304" width="180" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.85" stroke="#EBE8E2"/>
+          <circle cx="125" cy="315" r="5" fill="${hex}" stroke="${stroke}" stroke-width="1"/>
+          <text x="206" y="319" text-anchor="middle" font-size="10" font-weight="500" fill="#1E1D1B" font-family="Inter, sans-serif">${safeLabel}</text>
+        </svg>
+      `;
+      return svgToDataUri(svg);
+    }
+
+    function detectVisualType(row) {
+      if (row.visual_type) return row.visual_type;
+      const cat = String(row.category || '').toLowerCase();
+      const name = String(row.name || '').toLowerCase();
+      if (cat.includes('патч')) return name.includes('разметк') ? 'patch-scale' : 'patch';
+      if (cat.includes('щёточ') || cat.includes('щеточ')) {
+        if (name.includes('глиттер') || name.includes('кристаль')) return 'brush-glitter';
+        if (name.includes('силикон')) return 'brush-silicone';
+        return 'brush';
+      }
+      if (cat.includes('микробраш')) return name.includes('пакет') || name.includes('зип') ? 'micro-zip' : 'micro-tube';
+      return 'set';
+    }
+
+    function buildDemoImages(visualType, colorHex, colorName, packShort) {
+      return [
+        buildStudioAngleSvg(visualType, 'overview', colorHex, colorName, packShort),
+        buildStudioAngleSvg(visualType, 'macro', colorHex, colorName, packShort),
+        buildStudioAngleSvg(visualType, 'pack', colorHex, colorName, packShort),
+      ];
+    }
+
+    /**
+     * =========================================================================
+     * ДЕМО-КАТАЛОГ (10 ГРУПП, 4 КАТЕГОРИИ, 44 ПОЗИЦИИ, 3 ФОТО НА КАЖДЫЙ ОТТЕНОК)
+     * Полностью повторяет структуру столбцов Google Таблицы:
+     * group_id, sku, category, name, color_name, color_hex, price, in_stock,
+     * images, description, specs (+ необязательные old_price и badge)
+     * =========================================================================
+     */
+    function createDemoCatalogRows() {
+      const definitions = [
+        // ==================== 1. ПАТЧИ ====================
+        {
+          group_id: 'patch-ultrathin',
+          category: 'Патчи',
+          name: 'Ультратонкие гидрогелевые патчи без ворса',
+          visual_type: 'patch',
+          pack_short: 'Упаковка 50 пар',
+          badge: 'Хит',
+          description:
+            'Профессиональные ультратонкие гидрогелевые патчи ALFA Beauty для надёжной изоляции нижних ресниц. Гладкая безворсовая поверхность исключает зацепление пинцетом и попадание волокон в клей.\nАнатомический изгиб подходит для большинства форм глаз, не съезжает во время процедуры и снимается абсолютно без дискомфорта для клиента.',
+          specs:
+            'Форма: Анатомическая ультратонкая; Количество пар: 50 пар (100 шт); Состав геля: Вода, глицерин, экстракт алоэ вера, витамин C; Толщина: 0.4 мм; Поверхность: Гладкая безворсовая; Индивидуальная упаковка: Саше по 1 паре',
+          variants: [
+            { sku: 'PT-01-WHT', color_name: 'Классический белый', color_hex: '#FFFFFF', price: 690, old_price: 790, in_stock: true },
+            { sku: 'PT-01-PNK', color_name: 'Нежно-розовый', color_hex: '#F3C8D1', price: 720, in_stock: true },
+            { sku: 'PT-01-BLK', color_name: 'Чёрный (для светлых ресниц)', color_hex: '#222120', price: 750, in_stock: true, specs: 'Назначение: Контрастный фон для блондинок и рыжих ресниц' },
+            { sku: 'PT-01-MNT', color_name: 'Мятный с алоэ', color_hex: '#C6E3D7', price: 720, in_stock: true },
+          ],
+        },
+        {
+          group_id: 'patch-collagen',
+          category: 'Патчи',
+          name: 'Коллагеновые патчи премиум-уход',
+          visual_type: 'patch',
+          pack_short: 'Упаковка 50 пар',
+          badge: 'Новинка',
+          description:
+            'Гидрогелевые патчи с повышенным содержанием морского коллагена и успокаивающей эссенции. Одновременно изолируют нижние ресницы и интенсивно увлажняют нежную кожу под глазами.\nНе подтекают и не вызывают покраснения — идеальный выбор для клиентов с чувствительными глазами.',
+          specs:
+            'Форма: Анатомическая с мягким вырезом; Количество пар: 50 пар; Состав геля: Гидролизованный коллаген, аллантоин, алоэ; Толщина: 0.6 мм; Поверхность: Матовая антибликовая; Хранение: 24 месяца в герметичном саше',
+          variants: [
+            { sku: 'PT-02-PRL', color_name: 'Жемчужный белый', color_hex: '#F7F4EE', price: 840, in_stock: true },
+            { sku: 'PT-02-GLD', color_name: 'Золотой коллаген', color_hex: '#E2C58A', price: 890, in_stock: true },
+            { sku: 'PT-02-LAV', color_name: 'Лавандовый уход', color_hex: '#D7CBE8', price: 860, in_stock: true },
+          ],
+        },
+        {
+          group_id: 'patch-scale',
+          category: 'Патчи',
+          name: 'Анатомические патчи с разметкой схем',
+          visual_type: 'patch-scale',
+          pack_short: 'Упаковка 25 пар',
+          badge: '',
+          description:
+            'Удобные патчи с уже нанесённой симметричной линейкой для быстрого и точного моделирования взгляда (лисий, беличий, кукольный эффекты и трендовые лучи).\nЭкономят до 5 минут на каждой процедуре и помогают начинающим и опытным мастерам добиваться идеальной симметрии на обоих глазах.',
+          specs:
+            'Форма: Анатомическая с печатной шкалой; Количество пар: 25 пар; Состав геля: Гипоаллергенный гидрогель без отдушек; Толщина: 0.5 мм; Поверхность: Матовая, не бликует под лампой; Разметка: 7 секторов (8–14 мм)',
+          variants: [
+            { sku: 'PT-03-WHT', color_name: 'Белый с чёрной разметкой', color_hex: '#F5F4F0', price: 460, in_stock: true },
+            { sku: 'PT-03-CRM', color_name: 'Матовый кремовый', color_hex: '#EDE2D3', price: 460, in_stock: true },
+            { sku: 'PT-03-BGE', color_name: 'Пастельный беж', color_hex: '#E2D3C1', price: 480, in_stock: true },
+          ],
+        },
+
+        // ==================== 2. ЩЁТОЧКИ ====================
+        {
+          group_id: 'brush-nylon',
+          category: 'Щёточки',
+          name: 'Щёточки нейлоновые классические',
+          visual_type: 'brush',
+          pack_short: 'Упаковка 50 шт',
+          badge: 'Хит',
+          description:
+            'Классические нейлоновые щёточки с плотным спиральным ворсом для расчёсывания ресниц во время процедуры и эстетичного подарка клиенту после наращивания.\nГибкий кончик легко сгибается под нужным углом, не деформирует пучки и аккуратно прочёсывает даже мега-объёмы.',
+          specs:
+            'Форма ворса: Конусная спираль; Количество в упаковке: 50 шт; Материал: Гипоаллергенный нейлон, пластик; Длина щёточки: 98 мм; Назначение: Наращивание, ламинирование, укладка бровей',
+          variants: [
+            { sku: 'BR-01-BLK', color_name: 'Чёрный', color_hex: '#1E1D1B', price: 190, old_price: 230, in_stock: true },
+            { sku: 'BR-01-PWD', color_name: 'Пудровый нюд', color_hex: '#E6C1C4', price: 190, old_price: 230, in_stock: true },
+            { sku: 'BR-01-LAV', color_name: 'Лаванда', color_hex: '#B9A1D6', price: 190, old_price: 230, in_stock: true },
+            { sku: 'BR-01-MNT', color_name: 'Мята', color_hex: '#98D1C0', price: 190, old_price: 230, in_stock: true },
+            { sku: 'BR-01-FCH', color_name: 'Фуксия', color_hex: '#D64988', price: 190, old_price: 230, in_stock: true },
+            { sku: 'BR-01-WHT', color_name: 'Белый', color_hex: '#F7F7F5', price: 190, old_price: 230, in_stock: true },
+            { sku: 'BR-01-GLD', color_name: 'Шампань', color_hex: '#D6BC88', price: 210, in_stock: true },
+          ],
+        },
+        {
+          group_id: 'brush-silicone',
+          category: 'Щёточки',
+          name: 'Щёточки силиконовые мягкие',
+          visual_type: 'brush-silicone',
+          pack_short: 'Упаковка 50 шт',
+          badge: '',
+          description:
+            'Эластичные силиконовые щёточки для максимально деликатного разделения объёмных пучков и работы с тонкими ресницами.\nНе цепляются за микрокапли клея, легко промываются и отлично подходят для ламинирования ресниц и нанесения уходовых сывороток.',
+          specs:
+            'Форма ворса: Цилиндрическая с частыми зубчиками; Количество в упаковке: 50 шт; Материал: Мягкий медицинский силикон; Длина щёточки: 102 мм; Назначение: Объёмное наращивание, ламинирование',
+          variants: [
+            { sku: 'BR-02-BLK', color_name: 'Чёрный', color_hex: '#222120', price: 240, in_stock: true },
+            { sku: 'BR-02-PNK', color_name: 'Нежно-розовый', color_hex: '#EEB3C2', price: 240, in_stock: true },
+            { sku: 'BR-02-LIL', color_name: 'Сиреневый', color_hex: '#C5A5DA', price: 240, in_stock: true },
+            { sku: 'BR-02-TRQ', color_name: 'Бирюзовый', color_hex: '#78C2C2', price: 240, in_stock: true },
+            { sku: 'BR-02-PCH', color_name: 'Персиковый', color_hex: '#F0B699', price: 240, in_stock: false },
+          ],
+        },
+        {
+          group_id: 'brush-glitter',
+          category: 'Щёточки',
+          name: 'Щёточки с кристальной ручкой и глиттером',
+          visual_type: 'brush-glitter',
+          pack_short: 'Упаковка 50 шт',
+          badge: 'Новинка',
+          description:
+            'Премиальная линейка щёточек с прозрачной акриловой ручкой и деликатным внутренним шиммером. Выглядят дорого в кадре и подчёркивают высокий уровень сервиса вашей студии.\nПодбирайте оттенки под фирменный стиль кабинета — клиенты с удовольствием носят такие щёточки в косметичке.',
+          specs:
+            'Форма ворса: Пышная спираль; Количество в упаковке: 50 шт; Материал: Нейлон, акрил с глиттером; Длина щёточки: 100 мм; Назначение: Подарок клиенту, контент и ежедневный уход',
+          variants: [
+            { sku: 'BR-03-RGL', color_name: 'Розовое золото', color_hex: '#DFA596', price: 270, in_stock: true },
+            { sku: 'BR-03-SLV', color_name: 'Серебро', color_hex: '#C5CAD2', price: 270, in_stock: true },
+            { sku: 'BR-03-GLD', color_name: 'Золотой шиммер', color_hex: '#DAB964', price: 270, in_stock: true },
+            { sku: 'BR-03-LIL', color_name: 'Сиреневый глиттер', color_hex: '#C097D1', price: 270, in_stock: true },
+            { sku: 'BR-03-ICE', color_name: 'Голубой лёд', color_hex: '#98C7E8', price: 270, in_stock: true },
+          ],
+        },
+
+        // ==================== 3. МИКРОБРАШИ ====================
+        {
+          group_id: 'micro-tube',
+          category: 'Микробраши',
+          name: 'Микробраши безворсовые в тубе',
+          visual_type: 'micro-tube',
+          pack_short: 'Туба 100 шт',
+          badge: 'Хит',
+          description:
+            'Аппликаторы в жёсткой прозрачной тубе с дозатором для точечного и экономного нанесения обезжиривателя, праймера, активатора клея и ремувера.\nПлотная безворсовая головка не впитывает лишний препарат, позволяя сократить расход жидких составов до 30%, а гибкий кончик сгибается под любым углом.',
+          specs:
+            'Диаметр головки: 1.5 мм (размер S); Количество в тубе: 100 шт; Материал ворса: Безворсовое микроволокно; Длина: 100 мм; Упаковка: Жёсткая прозрачная туба с крышкой; Страна производства: Южная Корея',
+          variants: [
+            { sku: 'MB-01-S-PRP', color_name: 'S (1.5 мм) — Фиолетовый', color_hex: '#8A6BB0', price: 210, old_price: 250, in_stock: true, specs: 'Диаметр головки: 1.5 мм (размер S — точечная работа)' },
+            { sku: 'MB-01-S-WHT', color_name: 'S (1.5 мм) — Белый', color_hex: '#F4F4F2', price: 210, old_price: 250, in_stock: true, specs: 'Диаметр головки: 1.5 мм (размер S — точечная работа)' },
+            { sku: 'MB-01-M-GRN', color_name: 'M (2.0 мм) — Зелёный', color_hex: '#6EAE8E', price: 210, old_price: 250, in_stock: true, specs: 'Диаметр головки: 2.0 мм (размер M — универсальный)' },
+            { sku: 'MB-01-M-YLW', color_name: 'M (2.0 мм) — Жёлтый', color_hex: '#E6C768', price: 210, old_price: 250, in_stock: true, specs: 'Диаметр головки: 2.0 мм (размер M — универсальный)' },
+            { sku: 'MB-01-L-BLU', color_name: 'L (2.5 мм) — Голубой', color_hex: '#6BA6D4', price: 210, old_price: 250, in_stock: true, specs: 'Диаметр головки: 2.5 мм (размер L — быстрое снятие)' },
+            { sku: 'MB-01-L-PNK', color_name: 'L (2.5 мм) — Розовый', color_hex: '#E59BB3', price: 210, old_price: 250, in_stock: true, specs: 'Диаметр головки: 2.5 мм (размер L — быстрое снятие)' },
+          ],
+        },
+        {
+          group_id: 'micro-zip',
+          category: 'Микробраши',
+          name: 'Микробраши в зип-пакете (рефил)',
+          visual_type: 'micro-zip',
+          pack_short: 'Пакет 100 шт',
+          badge: '',
+          description:
+            'Выгодный сменный блок микробрашей для пополнения вашей многоразовой тубы или органайзера на рабочем столе.\nТакое же высокое качество безворсового наконечника и прочный пластик ножки, но без переплаты за пластиковую тару.',
+          specs:
+            'Диаметр головки: 2.0 мм (размер M); Количество в упаковке: 100 шт; Материал ворса: Плотный безворсовый нейлон; Длина: 100 мм; Упаковка: Герметичный zip-lock пакет; Страна производства: Южная Корея',
+          variants: [
+            { sku: 'MB-02-S-LIL', color_name: 'S (1.5 мм) — Сиреневый', color_hex: '#A68AC7', price: 155, in_stock: true, specs: 'Диаметр головки: 1.5 мм (размер S)' },
+            { sku: 'MB-02-M-MNT', color_name: 'M (2.0 мм) — Мятный', color_hex: '#89C5B1', price: 155, in_stock: true, specs: 'Диаметр головки: 2.0 мм (размер M)' },
+            { sku: 'MB-02-M-BLK', color_name: 'M (2.0 мм) — Чёрный', color_hex: '#262524', price: 165, in_stock: true, specs: 'Диаметр головки: 2.0 мм (размер M)' },
+            { sku: 'MB-02-L-BLU', color_name: 'L (2.5 мм) — Синий', color_hex: '#4D79AE', price: 155, in_stock: true, specs: 'Диаметр головки: 2.5 мм (размер L)' },
+            { sku: 'MB-02-L-PCH', color_name: 'L (2.5 мм) — Персиковый', color_hex: '#E6A88D', price: 155, in_stock: false, specs: 'Диаметр головки: 2.5 мм (размер L)' },
+          ],
+        },
+
+        // ==================== 4. НАБОРЫ ====================
+        {
+          group_id: 'set-basic',
+          category: 'Наборы',
+          name: 'Набор мастера «Базовый»',
+          visual_type: 'set',
+          pack_short: '3 позиции · 200 ед.',
+          badge: 'Выгода -15%',
+          description:
+            'Готовый сбалансированный комплект базовых расходников на 30–50 процедур в единой эстетичной цветовой гамме.\nИдеален для ежедневной работы частного мастера: все материалы гармонично смотрятся на столике и обходятся на 15% дешевле, чем при покупке по отдельности.',
+          specs:
+            'Состав набора: Ультратонкие патчи (50 пар), нейлоновые щёточки (50 шт), микробраши в тубе (100 шт); Экономия: 15% от розничной цены; Количество позиций: 3 позиции (200 единиц); Упаковка: Фирменный крафт-бокс ALFA Beauty',
+          variants: [
+            { sku: 'ST-01-NUD', color_name: 'Палитра «Нюд и Белый»', color_hex: '#E5D2C5', price: 940, old_price: 1110, in_stock: true },
+            { sku: 'ST-01-BLK', color_name: 'Палитра «Total Black»', color_hex: '#222120', price: 990, old_price: 1170, in_stock: true },
+            { sku: 'ST-01-LAV', color_name: 'Палитра «Лаванда и Мята»', color_hex: '#C2B0DA', price: 960, old_price: 1130, in_stock: true },
+          ],
+        },
+        {
+          group_id: 'set-pro',
+          category: 'Наборы',
+          name: 'Салонный набор «Студия Pro»',
+          visual_type: 'set',
+          pack_short: 'Месячный запас · 650+ ед.',
+          badge: 'Выгода -20%',
+          description:
+            'Расширенный профессиональный бокс для студий наращивания ресниц, мастеров с плотной записью и преподавателей курсов.\nВключает три ходовых диаметра микробрашей (S, M, L), запас ультратонких и коллагеновых патчей, а также 200 щёточек в выбранной эстетике.',
+          specs:
+            'Состав набора: Патчи (150 пар), щёточки (200 шт), микробраши S/M/L (300 шт); Экономия: 20% от розничной цены; Количество позиций: 8 упаковок (650+ единиц); Упаковка: Усиленная подарочная коробка с разделителями',
+          variants: [
+            { sku: 'ST-02-CLS', color_name: 'Палитра «Классика»', color_hex: '#2B2A28', price: 2890, old_price: 3600, in_stock: true },
+            { sku: 'ST-02-PST', color_name: 'Палитра «Пастель Микс»', color_hex: '#EAC4CE', price: 2890, old_price: 3600, in_stock: true },
+            { sku: 'ST-02-RGL', color_name: 'Палитра «Розовое золото»', color_hex: '#D8A596', price: 2990, old_price: 3740, in_stock: true },
+          ],
+        },
+      ];
+
+      // Разворачиваем определения в плоские строки, идентичные строкам Google Таблицы
+      const flatRows = [];
+      definitions.forEach((def) => {
+        def.variants.forEach((v, idx) => {
+          const imgs = buildDemoImages(def.visual_type, v.color_hex, v.color_name, def.pack_short);
+          flatRows.push({
+            group_id: def.group_id,
+            sku: v.sku,
+            category: def.category,
+            name: def.name,
+            color_name: v.color_name,
+            color_hex: v.color_hex,
+            price: v.price,
+            old_price: v.old_price || null,
+            in_stock: v.in_stock,
+            images: imgs,
+            // Намеренно оставляем description только в первой строке, чтобы показать механику наследования
+            description: idx === 0 ? def.description : (v.description || ''),
+            specs: idx === 0 ? def.specs : (v.specs || ''),
+            badge: def.badge || '',
+            visual_type: def.visual_type,
+            pack_short: def.pack_short,
+          });
+        });
+      });
+      return flatRows;
+    }
+
+    /**
+     * =========================================================================
+     * RFC-4180 CSV-ПАРСЕР И НОРМАЛИЗАЦИЯ ДАННЫХ GOOGLE ТАБЛИЦЫ
+     * Поддерживает кавычки, запятые и переносы строк внутри ячеек,
+     * любые регистры заголовков, разделители ';' для images и specs.
+     * =========================================================================
+     */
+    function parseCSV(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      if (!clean.trim()) return [];
+
+      // Автоопределение разделителя по первой строке вне кавычек
+      let commaCount = 0;
+      let semiCount = 0;
+      let q = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (ch === '"') q = !q;
+        else if (!q && (ch === '\n' || ch === '\r')) break;
+        else if (!q && ch === ',') commaCount++;
+        else if (!q && ch === ';') semiCount++;
+      }
+      const delimiter = semiCount > commaCount ? ';' : ',';
+
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\r' || ch === '\n') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(field.trim());
+            if (row.some((c) => c !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      row.push(field.trim());
+      if (row.some((c) => c !== '')) rows.push(row);
+
+      if (rows.length < 2) return [];
+
+      const headers = rows[0].map((h) => h.toLowerCase().trim());
+
+      return rows.slice(1).map((cols, rowIndex) => {
+        const raw = {};
+        headers.forEach((h, idx) => {
+          raw[h] = cols[idx] !== undefined ? cols[idx] : '';
+        });
+
+        // Парсим статус наличия (1 / true / да -> true; 0 / false / нет -> false)
+        const stockStr = String(raw.in_stock ?? '1').toLowerCase().trim();
+        const inStock = !['0', 'false', 'нет', 'no', 'н', 'out'].includes(stockStr);
+
+        // Парсим список изображений (разделитель ';')
+        const rawImages = raw.images || raw.image_url || '';
+        const imagesList = rawImages
+          .split(';')
+          .map((u) => u.trim())
+          .filter(Boolean);
+
+        const price = Number(String(raw.price || '0').replace(/[^\d.]/g, '')) || 0;
+        const oldPriceRaw = raw.old_price ? Number(String(raw.old_price).replace(/[^\d.]/g, '')) : null;
+
+        return {
+          group_id: raw.group_id || raw.sku || `grp-${rowIndex + 1}`,
+          sku: raw.sku || `AB-${rowIndex + 1}`,
+          category: raw.category || 'Патчи',
+          name: raw.name || raw.title || 'Товар ALFA Beauty',
+          color_name: raw.color_name || raw.variant_name || 'Базовый',
+          color_hex: raw.color_hex || '#E4DDD3',
+          price,
+          old_price: oldPriceRaw && oldPriceRaw > price ? oldPriceRaw : null,
+          in_stock: inStock,
+          images: imagesList,
+          description: raw.description || '',
+          specs: raw.specs || '',
+          badge: raw.badge || '',
+        };
+      }).filter((r) => r.name && r.price > 0);
+    }
+
+    /**
+     * Парсинг строки характеристик формата "Параметр: Значение; Параметр 2: Значение 2"
+     */
+    function parseSpecsString(specsText) {
+      if (!specsText || typeof specsText !== 'string') return [];
+      return specsText
+        .split(';')
+        .map((chunk) => chunk.trim())
+        .filter(Boolean)
+        .map((chunk) => {
+          const colonIdx = chunk.indexOf(':');
+          if (colonIdx === -1) return { key: 'Параметр', value: chunk };
+          return {
+            key: chunk.slice(0, colonIdx).trim(),
+            value: chunk.slice(colonIdx + 1).trim(),
+          };
+        })
+        .filter((pair) => pair.key && pair.value);
+    }
+
+    /**
+     * Объединение базовых характеристик группы и переопределений конкретного оттенка
+     */
+    function mergeSpecs(baseSpecs, overrideSpecs) {
+      if (!overrideSpecs || overrideSpecs.length === 0) return baseSpecs.slice();
+      if (!baseSpecs || baseSpecs.length === 0) return overrideSpecs.slice();
+
+      const merged = baseSpecs.map((item) => ({ ...item }));
+      overrideSpecs.forEach((ov) => {
+        const idx = merged.findIndex((item) => item.key.toLowerCase() === ov.key.toLowerCase());
+        if (idx >= 0) {
+          merged[idx].value = ov.value;
+        } else {
+          merged.push({ ...ov });
+        }
+      });
+      return merged;
+    }
+
+    /**
+     * =========================================================================
+     * СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+     * =========================================================================
+     */
+    const CATEGORIES = ['Все товары', 'Патчи', 'Щёточки', 'Микробраши', 'Наборы'];
+
+    const state = {
+      rawRows: [],
+      groups: [],
+      groupMap: new Map(),
+      skuMap: new Map(),
+      selectedVariant: {},        // { [group_id]: sku }
+      cart: {},                   // { [sku]: qty }
+      activeCategory: 'Все товары',
+      searchQuery: '',
+      onlyInStock: false,
+      drawerStep: 'cart',         // 'cart' | 'checkout' | 'success'
+      clearConfirmPending: false,
+      lastOrderPlainText: '',
+
+      // Состояние модальной карточки товара и Lightbox
+      modalOpen: false,
+      modalGroupId: null,
+      modalImageIndex: 0,
+      lightboxOpen: false,
+    };
+
+    /**
+     * Группировка строк по group_id с наследованием images, description и specs
+     */
+    function buildCatalogGroups(rows) {
+      state.rawRows = [];
+      state.skuMap.clear();
+      state.groupMap.clear();
+      const tempGroups = new Map();
+
+      rows.forEach((row) => {
+        if (!tempGroups.has(row.group_id)) {
+          tempGroups.set(row.group_id, {
+            group_id: row.group_id,
+            category: row.category,
+            name: row.name,
+            badge: row.badge || '',
+            variants: [],
+          });
+        }
+        const grp = tempGroups.get(row.group_id);
+        if (!grp.badge && row.badge) grp.badge = row.badge;
+        grp.variants.push({ ...row });
+      });
+
+      const finalGroups = [];
+
+      tempGroups.forEach((grp) => {
+        // Ищем наследуемые значения в первой заполненной строке группы
+        const firstImagesSource = grp.variants.find((v) => Array.isArray(v.images) && v.images.length > 0);
+        const baseImages = firstImagesSource ? firstImagesSource.images : [];
+
+        const firstDescSource = grp.variants.find((v) => v.description && v.description.trim() !== '');
+        const baseDescription = firstDescSource ? firstDescSource.description.trim() : '';
+
+        const firstSpecsSource = grp.variants.find((v) => v.specs && v.specs.trim() !== '');
+        const baseSpecs = firstSpecsSource ? parseSpecsString(firstSpecsSource.specs) : [];
+
+        grp.variants = grp.variants.map((v) => {
+          const visualType = detectVisualType(v);
+          const fallbackImg = buildStudioAngleSvg(visualType, 'overview', v.color_hex, v.color_name, v.pack_short || v.category);
+
+          // Наследование images (если пусто — из первого варианта группы; если и там пусто — генерируем аккуратную заглушку)
+          let resolvedImages = Array.isArray(v.images) && v.images.length > 0 ? v.images.slice() : baseImages.slice();
+          if (resolvedImages.length === 0) {
+            resolvedImages = [fallbackImg];
+          }
+
+          // Наследование description
+          const resolvedDescription = v.description && v.description.trim() !== ''
+            ? v.description.trim()
+            : baseDescription;
+
+          // Наследование и дополнение/переопределение specs
+          const variantSpecs = parseSpecsString(v.specs);
+          const resolvedSpecs = v === firstSpecsSource
+            ? baseSpecs.slice()
+            : mergeSpecs(baseSpecs, variantSpecs);
+
+          const normalized = {
+            ...v,
+            visual_type: visualType,
+            images: resolvedImages,
+            fallbackImage: fallbackImg,
+            description: resolvedDescription,
+            specsList: resolvedSpecs,
+          };
+
+          state.skuMap.set(normalized.sku, normalized);
+          state.rawRows.push(normalized);
+          return normalized;
+        });
+
+        state.groupMap.set(grp.group_id, grp);
+        finalGroups.push(grp);
+
+        // Выбор оттенка по умолчанию (первый в наличии или просто первый)
+        const currentSel = state.selectedVariant[grp.group_id];
+        if (!currentSel || !grp.variants.some((v) => v.sku === currentSel)) {
+          const firstAvailable = grp.variants.find((v) => v.in_stock) || grp.variants[0];
+          state.selectedVariant[grp.group_id] = firstAvailable.sku;
+        }
+      });
+
+      state.groups = finalGroups;
+    }
+
+    async function loadCatalog() {
+      const banner = document.getElementById('sheetStatusBanner');
+      const bannerText = document.getElementById('sheetStatusText');
+
+      if (CONFIG.GOOGLE_SHEET_CSV_URL && CONFIG.GOOGLE_SHEET_CSV_URL.trim() !== '') {
+        try {
+          const res = await fetch(CONFIG.GOOGLE_SHEET_CSV_URL.trim(), { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const csvText = await res.text();
+          const parsed = parseCSV(csvText);
+          if (parsed.length > 0) {
+            buildCatalogGroups(parsed);
+            return;
+          }
+          throw new Error('Таблица пуста или не найдены обязательные столбцы');
+        } catch (err) {
+          console.error('Ошибка загрузки Google Sheets CSV:', err);
+          bannerText.textContent = 'Не удалось загрузить Google Таблицу — отображается встроенный демо-каталог ALFA Beauty.';
+          banner.classList.remove('hidden');
+        }
+      }
+
+      buildCatalogGroups(createDemoCatalogRows());
+    }
+
+    /**
+     * =========================================================================
+     * КОРЗИНА (С СОХРАНЕНИЕМ В LOCALSTORAGE)
+     * =========================================================================
+     */
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.entries(parsed).forEach(([sku, qty]) => {
+            const n = parseInt(qty, 10);
+            if (n > 0 && state.skuMap.has(sku)) state.cart[sku] = n;
+          });
+        }
+      } catch (err) {
+        console.warn('Ошибка чтения корзины:', err);
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.cart));
+      } catch (err) {
+        console.warn('Ошибка сохранения корзины:', err);
+      }
+    }
+
+    function getCartStats() {
+      let totalQty = 0;
+      let subtotal = 0;
+      const items = [];
+
+      Object.entries(state.cart).forEach(([sku, qty]) => {
+        const variant = state.skuMap.get(sku);
+        if (!variant || qty <= 0) return;
+        totalQty += qty;
+        subtotal += variant.price * qty;
+        items.push({ variant, qty, lineTotal: variant.price * qty });
+      });
+
+      return { totalQty, subtotal, items };
+    }
+
+    function getGroupCartTotals(groupId) {
+      const grp = state.groupMap.get(groupId);
+      if (!grp) return { totalPacks: 0, colorsCount: 0 };
+      let totalPacks = 0;
+      let colorsCount = 0;
+      grp.variants.forEach((v) => {
+        const q = state.cart[v.sku] || 0;
+        if (q > 0) {
+          totalPacks += q;
+          colorsCount += 1;
+        }
+      });
+      return { totalPacks, colorsCount };
+    }
+
+    function setCartQty(sku, nextQty) {
+      const variant = state.skuMap.get(sku);
+      if (!variant) return;
+
+      if (nextQty <= 0) {
+        delete state.cart[sku];
+      } else {
+        if (!variant.in_stock && !state.cart[sku]) return;
+        state.cart[sku] = Math.min(nextQty, 999);
+      }
+
+      state.clearConfirmPending = false;
+      saveCartToStorage();
+      updateAllUI();
+    }
+
+    function incrementCart(sku) {
+      const cur = state.cart[sku] || 0;
+      setCartQty(sku, cur + 1);
+      if (cur === 0) {
+        const v = state.skuMap.get(sku);
+        if (v) showToast(`В корзине: ${v.color_name}`);
+      }
+    }
+
+    function decrementCart(sku) {
+      setCartQty(sku, (state.cart[sku] || 0) - 1);
+    }
+
+    function clearCart() {
+      state.cart = {};
+      state.clearConfirmPending = false;
+      saveCartToStorage();
+      updateAllUI();
+    }
+
+    /**
+     * =========================================================================
+     * РЕНДЕРИНГ КАТЕГОРИЙ И СЕТКИ КАТАЛОГА
+     * =========================================================================
+     */
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat;
+        const count = cat === 'Все товары'
+          ? state.rawRows.length
+          : state.rawRows.filter((r) => r.category === cat).length;
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-category="${escapeHtml(cat)}"
+            class="shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all border ${
+              active
+                ? 'bg-charcoal text-white border-charcoal shadow-soft'
+                : 'bg-surface text-charcoal border-hairline hover:border-charcoal/40'
+            }"
+          >
+            <span>${escapeHtml(cat)}</span>
+            <span class="text-[11px] tabular-nums ${active ? 'text-white/70' : 'text-taupe'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredGroups() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return state.groups.filter((grp) => {
+        if (state.activeCategory !== 'Все товары' && grp.category !== state.activeCategory) {
+          return false;
+        }
+        if (state.onlyInStock && !grp.variants.some((v) => v.in_stock)) {
+          return false;
+        }
+        if (!q) return true;
+
+        const groupMatch =
+          grp.name.toLowerCase().includes(q) ||
+          grp.category.toLowerCase().includes(q);
+
+        const variantMatch = grp.variants.find((v) =>
+          v.color_name.toLowerCase().includes(q) ||
+          v.sku.toLowerCase().includes(q) ||
+          v.description.toLowerCase().includes(q) ||
+          v.specsList.some((s) => s.key.toLowerCase().includes(q) || s.value.toLowerCase().includes(q))
+        );
+
+        // Если совпало по конкретному цвету или SKU — сразу переключаем карточку на этот оттенок
+        if (variantMatch && !groupMatch) {
+          state.selectedVariant[grp.group_id] = variantMatch.sku;
+        }
+
+        return groupMatch || Boolean(variantMatch);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyState');
+      const counter = document.getElementById('catalogCounter');
+
+      const filtered = getFilteredGroups();
+      const totalVariants = filtered.reduce(
+        (sum, grp) => sum + grp.variants.filter((v) => !state.onlyInStock || v.in_stock).length,
+        0
+      );
+
+      counter.textContent = `${filtered.length} ${pluralize(filtered.length, 'модель', 'модели', 'моделей')} · ${totalVariants} ${pluralize(totalVariants, 'позиция', 'позиции', 'позиций')}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((grp) => {
+        let activeSku = state.selectedVariant[grp.group_id];
+        let activeVariant = grp.variants.find((v) => v.sku === activeSku) || grp.variants[0];
+
+        if (state.onlyInStock && !activeVariant.in_stock) {
+          const available = grp.variants.find((v) => v.in_stock);
+          if (available) {
+            activeVariant = available;
+            state.selectedVariant[grp.group_id] = available.sku;
+          }
+        }
+
+        const qtyInCart = state.cart[activeVariant.sku] || 0;
+        const { totalPacks, colorsCount } = getGroupCartTotals(grp.group_id);
+        const visibleVariants = state.onlyInStock
+          ? grp.variants.filter((v) => v.in_stock)
+          : grp.variants;
+
+        const mainPhoto = activeVariant.images[0] || activeVariant.fallbackImage;
+        const photosCount = activeVariant.images.length;
+
+        const badgeText = activeVariant.badge || grp.badge;
+        const badgeStyle = badgeText && badgeText.toLowerCase().includes('выгода')
+          ? 'bg-sage text-sageText'
+          : 'bg-surface/95 text-charcoal border border-hairline';
+
+        const swatchesHtml = visibleVariants.map((v) => {
+          const selected = v.sku === activeVariant.sku;
+          const vQty = state.cart[v.sku] || 0;
+          const light = isLightHex(v.color_hex);
+
+          return `
+            <button
+              type="button"
+              data-action="select-variant"
+              data-group="${escapeHtml(grp.group_id)}"
+              data-sku="${escapeHtml(v.sku)}"
+              title="${escapeHtml(v.color_name)}${v.in_stock ? '' : ' (нет в наличии)'}"
+              aria-label="${escapeHtml(v.color_name)}"
+              class="relative w-7 h-7 rounded-full flex items-center justify-center transition-all focus:outline-none ${
+                selected
+                  ? 'ring-2 ring-charcoal ring-offset-2 ring-offset-surface scale-105'
+                  : 'hover:scale-110'
+              } ${v.in_stock ? '' : 'opacity-45'}"
+            >
+              <span
+                class="w-full h-full rounded-full block ${light ? 'border border-taupe/40' : 'border border-black/10'}"
+                style="background-color: ${escapeHtml(v.color_hex || '#E4DDD3')};"
+              ></span>
+              ${!v.in_stock ? `<span class="absolute inset-0 flex items-center justify-center"><span class="w-5 h-[1.5px] bg-taupe rotate-45 block"></span></span>` : ''}
+              ${vQty > 0 ? `<span class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-charcoal text-white text-[9px] font-bold flex items-center justify-center border border-surface tabular-nums">${vQty}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        let actionHtml = '';
+        if (!activeVariant.in_stock) {
+          actionHtml = `
+            <button type="button" disabled class="w-full rounded-xl bg-studio text-taupe py-2.5 px-3 text-xs font-medium cursor-not-allowed min-h-[44px]">
+              Нет в наличии
+            </button>
+          `;
+        } else if (qtyInCart > 0) {
+          actionHtml = `
+            <div class="w-full flex items-center justify-between rounded-xl bg-charcoal text-white p-1 min-h-[44px]">
+              <button
+                type="button"
+                data-action="dec-cart"
+                data-sku="${escapeHtml(activeVariant.sku)}"
+                aria-label="Уменьшить количество"
+                class="w-9 h-9 rounded-lg hover:bg-white/15 active:bg-white/25 flex items-center justify-center text-base font-medium transition-colors"
+              >−</button>
+              <span class="text-sm font-semibold tabular-nums px-2">${qtyInCart} шт</span>
+              <button
+                type="button"
+                data-action="inc-cart"
+                data-sku="${escapeHtml(activeVariant.sku)}"
+                aria-label="Увеличить количество"
+                class="w-9 h-9 rounded-lg hover:bg-white/15 active:bg-white/25 flex items-center justify-center text-base font-medium transition-colors"
+              >+</button>
+            </div>
+          `;
+        } else {
+          actionHtml = `
+            <button
+              type="button"
+              data-action="inc-cart"
+              data-sku="${escapeHtml(activeVariant.sku)}"
+              class="w-full rounded-xl bg-charcoal hover:bg-charcoal/90 active:scale-[0.98] text-white py-2.5 px-4 text-xs sm:text-sm font-medium transition-all min-h-[44px]"
+            >
+              В корзину
+            </button>
+          `;
+        }
+
+        return `
+          <article class="group bg-surface rounded-3xl border border-hairline hover:border-champagne hover:shadow-soft transition-all duration-200 flex flex-col overflow-hidden">
+            <!-- Кликабельное фото товара -->
+            <button
+              type="button"
+              data-action="open-modal"
+              data-group="${escapeHtml(grp.group_id)}"
+              class="relative aspect-[4/3] w-full bg-studio overflow-hidden flex items-center justify-center text-left focus:outline-none"
+            >
+              <img
+                src="${escapeHtml(mainPhoto)}"
+                alt="${escapeHtml(grp.name + ' — ' + activeVariant.color_name)}"
+                loading="lazy"
+                data-fallback="${escapeHtml(activeVariant.fallbackImage)}"
+                onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
+                class="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+
+              ${badgeText ? `
+                <span class="absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide ${badgeStyle}">
+                  ${escapeHtml(badgeText)}
+                </span>
+              ` : ''}
+
+              <!-- Бейдж количества фото -->
+              <span class="absolute top-3 right-3 rounded-full bg-surface/90 backdrop-blur-sm border border-hairline px-2.5 py-1 text-[10px] font-medium text-charcoal inline-flex items-center gap-1">
+                <svg class="w-3 h-3 text-taupe" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 16l-5-5-6 6-2-2-5 4" />
+                </svg>
+                <span>${photosCount} ${pluralize(photosCount, 'фото', 'фото', 'фото')}</span>
+              </span>
+
+              <!-- Подсказка «Подробнее» при наведении -->
+              <span class="hidden sm:inline-flex items-center gap-1 absolute bottom-3 right-3 rounded-full bg-charcoal/85 text-white px-3 py-1 text-[11px] font-medium opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 backdrop-blur-sm">
+                Подробнее
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+
+              ${totalPacks > 0 ? `
+                <span class="absolute bottom-3 left-3 rounded-full bg-charcoal/90 text-white px-2.5 py-1 text-[10px] font-medium backdrop-blur-sm">
+                  В корзине: ${totalPacks} шт${colorsCount > 1 ? ` · ${colorsCount} цв.` : ''}
+                </span>
+              ` : ''}
+            </button>
+
+            <!-- Контент карточки -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <div class="mb-3">
+                <div class="flex items-center justify-between gap-2 text-[11px] text-taupe mb-1">
+                  <span>${escapeHtml(grp.category)}</span>
+                  <span class="font-mono text-[10px]">${escapeHtml(activeVariant.sku)}</span>
+                </div>
+
+                <button
+                  type="button"
+                  data-action="open-modal"
+                  data-group="${escapeHtml(grp.group_id)}"
+                  class="text-left text-sm sm:text-[15px] font-display font-semibold text-charcoal hover:text-taupe transition-colors leading-snug focus:outline-none"
+                >
+                  ${escapeHtml(grp.name)}
+                </button>
+              </div>
+
+              <!-- Оттенки + цена + действия -->
+              <div class="mt-auto pt-3 border-t border-hairline/80">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs text-charcoal font-medium truncate" title="${escapeHtml(activeVariant.color_name)}">
+                    ${escapeHtml(activeVariant.color_name)}
+                  </span>
+                  <button
+                    type="button"
+                    data-action="open-modal"
+                    data-group="${escapeHtml(grp.group_id)}"
+                    class="text-[11px] text-taupe hover:text-charcoal underline underline-offset-2 shrink-0 transition-colors"
+                  >
+                    Подробнее
+                  </button>
+                </div>
+
+                <!-- Свотчи -->
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                  ${swatchesHtml}
+                </div>
+
+                <!-- Цена и наличие -->
+                <div class="flex items-end justify-between gap-2 mb-3">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-lg font-display font-semibold text-charcoal tabular-nums">
+                      ${formatPrice(activeVariant.price)}
+                    </span>
+                    ${activeVariant.old_price ? `
+                      <span class="text-xs text-taupe line-through tabular-nums">
+                        ${formatPrice(activeVariant.old_price)}
+                      </span>
+                    ` : ''}
+                  </div>
+                  ${activeVariant.in_stock
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] text-sageText font-medium"><span class="w-1.5 h-1.5 rounded-full bg-sageText"></span>В наличии</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] text-taupe"><span class="w-1.5 h-1.5 rounded-full bg-taupe/60"></span>Нет в наличии</span>`
+                  }
+                </div>
+
+                ${actionHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * ПОДРОБНАЯ КАРТОЧКА ТОВАРА (PRODUCT DETAIL MODAL) + ГАЛЕРЕЯ + LIGHTBOX
+     * =========================================================================
+     */
+    function syncBodyScrollLock() {
+      const drawerOpen = !document.getElementById('cartDrawer').classList.contains('translate-x-full');
+      const shouldLock = state.modalOpen || state.lightboxOpen || drawerOpen;
+      document.body.classList.toggle('overflow-hidden', shouldLock);
+    }
+
+    function getActiveModalVariant() {
+      if (!state.modalGroupId) return null;
+      const grp = state.groupMap.get(state.modalGroupId);
+      if (!grp) return null;
+      const sku = state.selectedVariant[grp.group_id];
+      return grp.variants.find((v) => v.sku === sku) || grp.variants[0];
+    }
+
+    function openProductModal(groupId, specificSku = null) {
+      const grp = state.groupMap.get(groupId);
+      if (!grp) return;
+
+      if (specificSku && grp.variants.some((v) => v.sku === specificSku)) {
+        state.selectedVariant[groupId] = specificSku;
+      }
+
+      state.modalGroupId = groupId;
+      state.modalImageIndex = 0;
+      state.modalOpen = true;
+
+      renderProductModal();
+
+      const modal = document.getElementById('productModal');
+      const backdrop = document.getElementById('productModalBackdrop');
+      const panel = document.getElementById('productModalPanel');
+
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('opacity-0', 'translate-y-4', 'sm:scale-95');
+      });
+    }
+
+    function closeProductModal() {
+      if (!state.modalOpen) return;
+      if (state.lightboxOpen) closeLightbox();
+
+      const modal = document.getElementById('productModal');
+      const backdrop = document.getElementById('productModalBackdrop');
+      const panel = document.getElementById('productModalPanel');
+
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('opacity-0', 'translate-y-4', 'sm:scale-95');
+      state.modalOpen = false;
+
+      setTimeout(() => {
+        if (!state.modalOpen) {
+          modal.classList.add('hidden');
+          modal.setAttribute('aria-hidden', 'true');
+          syncBodyScrollLock();
+        }
+      }, 200);
+    }
+
+    function setModalSlide(nextIndex) {
+      const variant = getActiveModalVariant();
+      if (!variant) return;
+      const total = variant.images.length;
+      if (total === 0) return;
+
+      state.modalImageIndex = ((nextIndex % total) + total) % total;
+      renderModalGalleryOnly();
+      if (state.lightboxOpen) renderLightboxImage();
+    }
+
+    function renderModalGalleryOnly() {
+      const variant = getActiveModalVariant();
+      if (!variant) return;
+
+      const images = variant.images;
+      const total = images.length;
+      if (state.modalImageIndex >= total) state.modalImageIndex = 0;
+
+      const currentSrc = images[state.modalImageIndex] || variant.fallbackImage;
+      const mainImg = document.getElementById('modalMainImage');
+      mainImg.src = currentSrc;
+      mainImg.alt = `${variant.name} — ${variant.color_name} (фото ${state.modalImageIndex + 1})`;
+      mainImg.dataset.fallback = variant.fallbackImage;
+      mainImg.onerror = function () {
+        if (this.dataset.fallback && this.src !== this.dataset.fallback) {
+          this.src = this.dataset.fallback;
+        }
+      };
+
+      const prevBtn = document.getElementById('modalGalleryPrev');
+      const nextBtn = document.getElementById('modalGalleryNext');
+      const counter = document.getElementById('modalSlideCounter');
+      const thumbs = document.getElementById('modalThumbnails');
+
+      const hasMultiple = total > 1;
+      prevBtn.classList.toggle('hidden', !hasMultiple);
+      nextBtn.classList.toggle('hidden', !hasMultiple);
+      counter.classList.toggle('hidden', !hasMultiple);
+      counter.textContent = `${state.modalImageIndex + 1} / ${total}`;
+
+      if (!hasMultiple) {
+        thumbs.innerHTML = '';
+        thumbs.classList.add('hidden');
+      } else {
+        thumbs.classList.remove('hidden');
+        thumbs.innerHTML = images.map((src, idx) => {
+          const active = idx === state.modalImageIndex;
+          return `
+            <button
+              type="button"
+              data-action="modal-thumb"
+              data-index="${idx}"
+              aria-label="Фото ${idx + 1}"
+              class="shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl bg-studio overflow-hidden border-2 transition-all p-1 focus:outline-none ${
+                active
+                  ? 'border-charcoal shadow-soft'
+                  : 'border-hairline opacity-70 hover:opacity-100 hover:border-taupe'
+              }"
+            >
+              <img
+                src="${escapeHtml(src)}"
+                alt="Миниатюра ${idx + 1}"
+                data-fallback="${escapeHtml(variant.fallbackImage)}"
+                onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
+                class="w-full h-full object-contain rounded-lg"
+              />
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderProductModal() {
+      if (!state.modalOpen || !state.modalGroupId) return;
+      const grp = state.groupMap.get(state.modalGroupId);
+      const variant = getActiveModalVariant();
+      if (!grp || !variant) return;
+
+      // 1. Галерея
+      renderModalGalleryOnly();
+
+      // 2. Шапка и цена
+      document.getElementById('modalMobileCategory').textContent = grp.category;
+      document.getElementById('modalCategoryBadge').textContent = grp.category;
+      document.getElementById('modalSkuBadge').textContent = `SKU: ${variant.sku}`;
+      document.getElementById('modalProductTitle').textContent = grp.name;
+      document.getElementById('modalPrice').textContent = formatPrice(variant.price);
+
+      const oldPriceEl = document.getElementById('modalOldPrice');
+      if (variant.old_price) {
+        oldPriceEl.textContent = formatPrice(variant.old_price);
+        oldPriceEl.classList.remove('hidden');
+      } else {
+        oldPriceEl.classList.add('hidden');
+      }
+
+      const stockBadge = document.getElementById('modalStockBadge');
+      if (variant.in_stock) {
+        stockBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-sage text-sageText px-2.5 py-1 text-[11px] font-medium';
+        stockBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sageText"></span><span>В наличии</span>`;
+      } else {
+        stockBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-studio text-taupe px-2.5 py-1 text-[11px] font-medium';
+        stockBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-taupe/70"></span><span>Нет в наличии</span>`;
+      }
+
+      // 3. Свотчи оттенков с подписями и бейджами корзины
+      document.getElementById('modalSelectedColorName').textContent = variant.color_name;
+      document.getElementById('modalVariantsCount').textContent =
+        `${grp.variants.length} ${pluralize(grp.variants.length, 'оттенок', 'оттенка', 'оттенков')}`;
+
+      document.getElementById('modalSwatchesList').innerHTML = grp.variants.map((v) => {
+        const selected = v.sku === variant.sku;
+        const vQty = state.cart[v.sku] || 0;
+        const light = isLightHex(v.color_hex);
+
+        return `
+          <button
+            type="button"
+            data-action="modal-select-variant"
+            data-sku="${escapeHtml(v.sku)}"
+            class="relative inline-flex items-center gap-2 rounded-full pl-2 pr-3 py-1.5 text-xs border transition-all ${
+              selected
+                ? 'border-charcoal bg-charcoal text-white font-medium shadow-soft'
+                : 'border-hairline bg-surface text-charcoal hover:border-charcoal/50'
+            } ${v.in_stock ? '' : 'opacity-55'}"
+          >
+            <span
+              class="w-4 h-4 rounded-full shrink-0 ${light ? 'border border-taupe/50' : 'border border-black/15'}"
+              style="background-color: ${escapeHtml(v.color_hex || '#E4DDD3')};"
+            ></span>
+            <span class="truncate max-w-[165px]">${escapeHtml(v.color_name)}</span>
+            ${vQty > 0 ? `
+              <span class="min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center tabular-nums ${
+                selected ? 'bg-champagne text-charcoal' : 'bg-charcoal text-white'
+              }">${vQty}</span>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // 4. Кнопка «В корзину» / степпер и сводка по модели
+      const qty = state.cart[variant.sku] || 0;
+      const controlsEl = document.getElementById('modalCartControls');
+      if (!variant.in_stock) {
+        controlsEl.innerHTML = `
+          <button type="button" disabled class="w-full rounded-2xl bg-studio text-taupe py-3.5 px-5 text-sm font-medium cursor-not-allowed">
+            Нет в наличии
+          </button>
+        `;
+      } else if (qty > 0) {
+        controlsEl.innerHTML = `
+          <div class="w-full flex items-center justify-between rounded-2xl bg-charcoal text-white p-1.5">
+            <button
+              type="button"
+              data-action="dec-cart"
+              data-sku="${escapeHtml(variant.sku)}"
+              aria-label="Уменьшить количество"
+              class="w-11 h-11 rounded-xl hover:bg-white/15 active:bg-white/25 flex items-center justify-center text-lg font-medium transition-colors"
+            >−</button>
+            <div class="text-center">
+              <div class="text-sm font-semibold tabular-nums">${qty} шт в корзине</div>
+              <div class="text-[11px] text-white/70 tabular-nums">${formatPrice(variant.price * qty)}</div>
+            </div>
+            <button
+              type="button"
+              data-action="inc-cart"
+              data-sku="${escapeHtml(variant.sku)}"
+              aria-label="Увеличить количество"
+              class="w-11 h-11 rounded-xl hover:bg-white/15 active:bg-white/25 flex items-center justify-center text-lg font-medium transition-colors"
+            >+</button>
+          </div>
+        `;
+      } else {
+        controlsEl.innerHTML = `
+          <button
+            type="button"
+            data-action="inc-cart"
+            data-sku="${escapeHtml(variant.sku)}"
+            class="w-full rounded-2xl bg-charcoal hover:bg-charcoal/90 active:scale-[0.99] text-white py-3.5 px-5 text-sm font-medium transition-all"
+          >
+            Добавить в корзину · ${formatPrice(variant.price)}
+          </button>
+        `;
+      }
+
+      const { totalPacks, colorsCount } = getGroupCartTotals(grp.group_id);
+      const summaryBox = document.getElementById('modalGroupCartSummary');
+      if (totalPacks > 0) {
+        summaryBox.classList.remove('hidden');
+        document.getElementById('modalGroupCartSummaryText').textContent =
+          `Всего этой модели в корзине: ${totalPacks} ${pluralize(totalPacks, 'упаковка', 'упаковки', 'упаковок')} (${colorsCount} ${pluralize(colorsCount, 'оттенок', 'оттенка', 'оттенков')})`;
+      } else {
+        summaryBox.classList.add('hidden');
+      }
+
+      // 5. Описание (поддержка абзацев по переносам строк)
+      const descSection = document.getElementById('modalDescriptionSection');
+      const descBody = document.getElementById('modalDescriptionBody');
+      if (variant.description) {
+        descSection.classList.remove('hidden');
+        const paragraphs = variant.description.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+        descBody.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      } else {
+        descSection.classList.add('hidden');
+      }
+
+      // 6. Характеристики (структурированная таблица Параметр — Значение)
+      const specsSection = document.getElementById('modalSpecsSection');
+      const specsTable = document.getElementById('modalSpecsTable');
+      if (variant.specsList && variant.specsList.length > 0) {
+        specsSection.classList.remove('hidden');
+        specsTable.innerHTML = variant.specsList.map((row, i) => `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 px-4 py-2.5 ${i % 2 === 0 ? 'bg-porcelain/70' : 'bg-surface'}">
+            <dt class="sm:col-span-5 text-taupe font-normal">${escapeHtml(row.key)}</dt>
+            <dd class="sm:col-span-7 text-charcoal font-medium sm:text-right">${escapeHtml(row.value)}</dd>
+          </div>
+        `).join('');
+      } else {
+        specsSection.classList.add('hidden');
+      }
+    }
+
+    /**
+     * LIGHTBOX (Увеличенный просмотр фото)
+     */
+    function openLightbox() {
+      const variant = getActiveModalVariant();
+      if (!variant) return;
+      state.lightboxOpen = true;
+      renderLightboxImage();
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.remove('hidden');
+      lb.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    function closeLightbox() {
+      if (!state.lightboxOpen) return;
+      state.lightboxOpen = false;
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.add('hidden');
+      lb.setAttribute('aria-hidden', 'true');
+      syncBodyScrollLock();
+    }
+
+    function renderLightboxImage() {
+      const variant = getActiveModalVariant();
+      if (!variant) return;
+      const total = variant.images.length;
+      const src = variant.images[state.modalImageIndex] || variant.fallbackImage;
+
+      const img = document.getElementById('lightboxImage');
+      img.src = src;
+      img.alt = `${variant.name} — ${variant.color_name}`;
+      img.dataset.fallback = variant.fallbackImage;
+      img.onerror = function () {
+        if (this.dataset.fallback && this.src !== this.dataset.fallback) {
+          this.src = this.dataset.fallback;
+        }
+      };
+
+      document.getElementById('lightboxCaption').textContent = `${variant.name} · ${variant.color_name}`;
+      document.getElementById('lightboxCounter').textContent = total > 1 ? `Фото ${state.modalImageIndex + 1} из ${total}` : '';
+      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', total <= 1);
+      document.getElementById('lightboxNextBtn').classList.toggle('hidden', total <= 1);
+    }
+
+    /**
+     * =========================================================================
+     * РЕНДЕРИНГ КОРЗИНЫ, ШАПКИ И МОБИЛЬНОЙ ПАНЕЛИ
+     * =========================================================================
+     */
+    function renderCartAndHeaders() {
+      const { totalQty, subtotal, items } = getCartStats();
+
+      // Шапка
+      const headerCount = document.getElementById('headerCartCount');
+      const headerTotal = document.getElementById('headerCartTotal');
+      if (totalQty > 0) {
+        headerCount.textContent = totalQty;
+        headerCount.classList.remove('hidden');
+        headerTotal.textContent = formatPrice(subtotal);
+      } else {
+        headerCount.classList.add('hidden');
+        headerTotal.textContent = 'Корзина';
+      }
+
+      // Мобильная плавающая панель
+      const mobileBar = document.getElementById('mobileCartBar');
+      const drawerOpen = !document.getElementById('cartDrawer').classList.contains('translate-x-full');
+      if (totalQty > 0 && !drawerOpen && !state.modalOpen) {
+        document.getElementById('mobileBarCount').textContent = totalQty;
+        document.getElementById('mobileBarTotal').textContent = formatPrice(subtotal);
+        mobileBar.classList.remove('hidden');
+      } else {
+        mobileBar.classList.add('hidden');
+      }
+
+      // Прогресс-бар бесплатной доставки
+      const threshold = CONFIG.FREE_SHIPPING_THRESHOLD;
+      const freeBox = document.getElementById('freeShippingBox');
+      const freeText = document.getElementById('freeShippingText');
+      const freePct = document.getElementById('freeShippingPercent');
+      const freeBar = document.getElementById('freeShippingBar');
+
+      if (state.drawerStep === 'success') {
+        freeBox.classList.add('hidden');
+      } else {
+        freeBox.classList.remove('hidden');
+        const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+        freeBar.style.width = pct + '%';
+
+        if (subtotal >= threshold) {
+          freeText.textContent = 'Поздравляем! Бесплатная доставка активна';
+          freeText.className = 'text-sageText font-semibold';
+          freePct.textContent = '100%';
+          freeBar.className = 'h-full rounded-full bg-sageText transition-all duration-300';
+        } else {
+          freeText.textContent = `Добавьте ещё на ${formatPrice(threshold - subtotal)} для бесплатной доставки`;
+          freeText.className = 'text-charcoal font-medium';
+          freePct.textContent = pct + '%';
+          freeBar.className = 'h-full rounded-full bg-charcoal transition-all duration-300';
+        }
+      }
+
+      // Суммы и счётчики
+      document.getElementById('drawerCountBadge').textContent = totalQty > 0 ? `(${totalQty})` : '';
+      document.getElementById('cartSubtotalAmount').textContent = formatPrice(subtotal);
+      document.getElementById('cartTotalQtyLabel').textContent = `${totalQty} ${pluralize(totalQty, 'упаковка', 'упаковки', 'упаковок')}`;
+      document.getElementById('checkoutSummaryCount').textContent = `Товаров: ${totalQty} шт`;
+      document.getElementById('checkoutSummaryTotal').textContent = formatPrice(subtotal);
+      document.getElementById('submitOrderLabel').textContent = `Оформить заказ · ${formatPrice(subtotal)}`;
+
+      // Двухшаговая очистка корзины без confirm()
+      const clearBtn = document.getElementById('clearCartBtn');
+      clearBtn.textContent = state.clearConfirmPending ? 'Нажмите ещё раз для очистки' : 'Очистить корзину';
+      clearBtn.className = state.clearConfirmPending
+        ? 'text-red-600 font-medium underline underline-offset-2'
+        : 'hover:text-charcoal transition-colors underline underline-offset-2';
+
+      // Список товаров в корзине
+      const listEl = document.getElementById('cartItemsList');
+      const footerEl = document.getElementById('cartFooter');
+
+      if (items.length === 0) {
+        footerEl.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-2xl bg-studio flex items-center justify-center text-taupe mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1 11.5a1.5 1.5 0 01-1.5 1.5h-7A1.5 1.5 0 017 19.5L6 8z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-display font-semibold text-charcoal">Корзина пока пуста</h3>
+            <p class="mt-1.5 text-xs text-taupe max-w-[240px] leading-relaxed">
+              Выберите нужные оттенки патчей, щёточек или микробрашей в каталоге.
+            </p>
+            <button
+              type="button"
+              onclick="closeCartDrawer()"
+              class="mt-5 rounded-full bg-charcoal text-white px-5 py-2.5 text-xs font-medium hover:bg-charcoal/90 transition-colors"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.classList.remove('hidden');
+
+      listEl.innerHTML = items.map(({ variant, qty, lineTotal }) => {
+        const thumb = variant.images[0] || variant.fallbackImage;
+        const light = isLightHex(variant.color_hex);
+
+        return `
+          <div class="rounded-2xl border border-hairline bg-porcelain/70 p-3 flex gap-3">
+            <!-- Кликабельная миниатюра фото -->
+            <button
+              type="button"
+              data-action="cart-open-modal"
+              data-group="${escapeHtml(variant.group_id)}"
+              data-sku="${escapeHtml(variant.sku)}"
+              title="Открыть подробную карточку товара"
+              class="shrink-0 w-16 h-16 rounded-xl bg-studio border border-hairline overflow-hidden p-1 hover:border-charcoal/40 transition-colors focus:outline-none"
+            >
+              <img
+                src="${escapeHtml(thumb)}"
+                alt="${escapeHtml(variant.name)}"
+                data-fallback="${escapeHtml(variant.fallbackImage)}"
+                onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
+                class="w-full h-full object-contain rounded-lg"
+              />
+            </button>
+
+            <!-- Информация и степпер -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <button
+                  type="button"
+                  data-action="cart-open-modal"
+                  data-group="${escapeHtml(variant.group_id)}"
+                  data-sku="${escapeHtml(variant.sku)}"
+                  class="text-left text-xs sm:text-sm font-semibold text-charcoal hover:text-taupe transition-colors leading-snug"
+                >
+                  ${escapeHtml(variant.name)}
+                </button>
+                <button
+                  type="button"
+                  data-action="remove-cart"
+                  data-sku="${escapeHtml(variant.sku)}"
+                  aria-label="Удалить позицию"
+                  class="shrink-0 text-taupe hover:text-charcoal p-1 -mr-1 -mt-1 transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mt-1 flex items-center gap-1.5 text-xs text-taupe">
+                <span
+                  class="w-3 h-3 rounded-full shrink-0 ${light ? 'border border-taupe/40' : 'border border-black/10'}"
+                  style="background-color: ${escapeHtml(variant.color_hex || '#E4DDD3')};"
+                ></span>
+                <span class="truncate">${escapeHtml(variant.color_name)}</span>
+              </div>
+              <div class="text-[10px] font-mono text-taupe/80 mt-0.5">
+                ${escapeHtml(variant.sku)} · ${formatPrice(variant.price)} / шт
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center rounded-xl bg-surface border border-hairline p-0.5">
+                  <button
+                    type="button"
+                    data-action="dec-cart"
+                    data-sku="${escapeHtml(variant.sku)}"
+                    aria-label="Уменьшить"
+                    class="w-7 h-7 rounded-lg hover:bg-studio flex items-center justify-center text-charcoal text-sm font-medium transition-colors"
+                  >−</button>
+                  <span class="w-8 text-center text-xs font-semibold text-charcoal tabular-nums">${qty}</span>
+                  <button
+                    type="button"
+                    data-action="inc-cart"
+                    data-sku="${escapeHtml(variant.sku)}"
+                    aria-label="Увеличить"
+                    class="w-7 h-7 rounded-lg hover:bg-studio flex items-center justify-center text-charcoal text-sm font-medium transition-colors"
+                  >+</button>
+                </div>
+
+                <span class="text-sm font-semibold text-charcoal tabular-nums">
+                  ${formatPrice(lineTotal)}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateAllUI() {
+      renderCategoryTabs();
+      renderCatalog();
+      renderCartAndHeaders();
+      if (state.modalOpen) renderProductModal();
+    }
+
+    /**
+     * =========================================================================
+     * УПРАВЛЕНИЕ DRAWER КОРЗИНЫ И ОФОРМЛЕНИЕ ЗАКАЗА
+     * =========================================================================
+     */
+    function setDrawerStep(step) {
+      state.drawerStep = step;
+      document.getElementById('cartView').classList.toggle('hidden', step !== 'cart');
+      document.getElementById('checkoutView').classList.toggle('hidden', step !== 'checkout');
+      document.getElementById('successView').classList.toggle('hidden', step !== 'success');
+      document.getElementById('backToCartBtn').classList.toggle('hidden', step !== 'checkout');
+
+      const titleEl = document.getElementById('drawerTitle');
+      if (step === 'cart') titleEl.textContent = 'Корзина';
+      if (step === 'checkout') titleEl.textContent = 'Оформление заказа';
+      if (step === 'success') titleEl.textContent = 'Заказ принят';
+
+      renderCartAndHeaders();
+    }
+
+    function openCartDrawer(step = 'cart') {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      setDrawerStep(step);
+      backdrop.classList.remove('hidden');
+      drawer.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+        syncBodyScrollLock();
+        renderCartAndHeaders();
+      });
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      drawer.classList.add('translate-x-full');
+      drawer.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+        if (state.drawerStep === 'success') setDrawerStep('cart');
+        syncBodyScrollLock();
+        renderCartAndHeaders();
+      }, 280);
+    }
+
+    function generateOrderId() {
+      const year = new Date().getFullYear();
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `AB-${year}-${rand}`;
+    }
+
+    function buildOrderPlainText(order) {
+      const lines = [
+        `Заказ #${order.orderId} — ${CONFIG.SHOP_NAME}`,
+        `Дата: ${order.dateFormatted}`,
+        `Покупатель: ${order.customer.fullName}`,
+        `Телефон: ${order.customer.phone}`,
+        `Мессенджер: ${order.customer.messenger}`,
+        `Доставка: ${order.delivery.service} (${order.delivery.country}, ${order.delivery.address})`,
+      ];
+      if (order.comment) lines.push(`Комментарий: ${order.comment}`);
+      lines.push('', 'Состав заказа:');
+      order.items.forEach((item, idx) => {
+        lines.push(`${idx + 1}. ${item.name} — ${item.color_name} [${item.sku}] × ${item.qty} шт = ${formatPrice(item.lineTotal)}`);
+      });
+      lines.push('', `Итого: ${formatPrice(order.subtotal)} (${order.totalQty} шт)`);
+      if (order.freeShipping) lines.push('Условие: Бесплатная доставка активна');
+      return lines.join('\n');
+    }
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      const errorBox = document.getElementById('checkoutError');
+      errorBox.classList.add('hidden');
+
+      const { totalQty, subtotal, items } = getCartStats();
+      if (items.length === 0) {
+        setDrawerStep('cart');
+        return;
+      }
+
+      const fullName = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const messenger = document.getElementById('customerMessenger').value.trim();
+      const country = document.getElementById('customerCountry').value;
+      const address = document.getElementById('customerAddress').value.trim();
+      const comment = document.getElementById('customerComment').value.trim();
+      const serviceRadio = document.querySelector('input[name="deliveryService"]:checked');
+      const service = serviceRadio ? serviceRadio.value : 'СДЭК';
+
+      if (!fullName || !phone || !messenger || !address) {
+        errorBox.textContent = 'Пожалуйста, заполните все обязательные поля (имя, телефон, мессенджер и адрес/ПВЗ).';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitOrderBtn');
+      const submitLabel = document.getElementById('submitOrderLabel');
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Отправляем заказ...';
+
+      const now = new Date();
+      const orderPayload = {
+        orderId: generateOrderId(),
+        shop: CONFIG.SHOP_NAME,
+        createdAt: now.toISOString(),
+        dateFormatted: now.toLocaleString('ru-RU', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+        customer: { fullName, phone, messenger },
+        delivery: { country, service, address },
+        comment,
+        items: items.map(({ variant, qty, lineTotal }) => ({
+          sku: variant.sku,
+          name: variant.name,
+          color_name: variant.color_name,
+          price: variant.price,
+          qty,
+          lineTotal,
+        })),
+        subtotal,
+        totalQty,
+        currency: CONFIG.CURRENCY,
+        freeShipping: subtotal >= CONFIG.FREE_SHIPPING_THRESHOLD,
+      };
+
+      const webhookUrl = (CONFIG.APPS_SCRIPT_WEBHOOK_URL || '').trim();
+      const isDemo = !webhookUrl;
+
+      try {
+        if (!isDemo) {
+          // Сначала пробуем стандартный POST с text/plain (без CORS preflight для Google Apps Script)
+          try {
+            const res = await fetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(orderPayload),
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+          } catch (corsErr) {
+            // Аккуратный fallback через no-cors для строгих политик Apps Script
+            console.warn('Переключаемся на no-cors отправку:', corsErr);
+            await fetch(webhookUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(orderPayload),
+            });
+          }
+        } else {
+          await new Promise((r) => setTimeout(r, 550));
+        }
+
+        state.lastOrderPlainText = buildOrderPlainText(orderPayload);
+
+        document.getElementById('successOrderId').textContent = `#${orderPayload.orderId}`;
+        document.getElementById('demoModeBlock').classList.toggle('hidden', !isDemo);
+        if (isDemo) {
+          document.getElementById('demoPayloadPreview').textContent = JSON.stringify(orderPayload, null, 2);
+        }
+
+        document.getElementById('successSummaryCard').innerHTML = `
+          <div class="flex justify-between gap-2 pb-2 border-b border-hairline">
+            <span class="text-taupe">Покупатель</span>
+            <span class="font-medium text-charcoal text-right">${escapeHtml(fullName)}</span>
+          </div>
+          <div class="flex justify-between gap-2 pb-2 border-b border-hairline">
+            <span class="text-taupe">Контакты</span>
+            <span class="font-medium text-charcoal text-right">${escapeHtml(phone)} · ${escapeHtml(messenger)}</span>
+          </div>
+          <div class="flex justify-between gap-2 pb-2 border-b border-hairline">
+            <span class="text-taupe">Доставка</span>
+            <span class="font-medium text-charcoal text-right">${escapeHtml(service)} · ${escapeHtml(country)}, ${escapeHtml(address)}</span>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            ${orderPayload.items.map((item) => `
+              <div class="flex justify-between gap-2 text-[11px]">
+                <span class="text-charcoal truncate">${escapeHtml(item.name)} (${escapeHtml(item.color_name)}) × ${item.qty}</span>
+                <span class="font-medium text-charcoal shrink-0 tabular-nums">${formatPrice(item.lineTotal)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex justify-between items-baseline pt-2.5 border-t border-hairline">
+            <span class="text-taupe font-medium">Сумма заказа</span>
+            <span class="text-base font-display font-semibold text-charcoal tabular-nums">${formatPrice(orderPayload.subtotal)}</span>
+          </div>
+        `;
+
+        const tgText = encodeURIComponent(state.lastOrderPlainText);
+        document.getElementById('successTelegramLink').href = `https://t.me/${getTelegramUsername()}?text=${tgText}`;
+        document.getElementById('copyOrderBtnText').textContent = 'Скопировать текст заказа для Telegram';
+
+        state.cart = {};
+        saveCartToStorage();
+        document.getElementById('checkoutForm').reset();
+        setDrawerStep('success');
+        renderCatalog();
+      } catch (err) {
+        console.error('Ошибка оформления заказа:', err);
+        errorBox.textContent = 'Не удалось отправить заказ. Проверьте подключение к интернету и попробуйте снова.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = `Оформить заказ · ${formatPrice(getCartStats().subtotal)}`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * СВАЙПЫ ДЛЯ ГАЛЕРЕИ НА СЕНСОРНЫХ ЭКРАНАХ
+     * =========================================================================
+     */
+    function bindHorizontalSwipe(element, onSwipeLeft, onSwipeRight) {
+      let startX = 0;
+      let startY = 0;
+
+      element.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      element.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) onSwipeLeft();
+          else onSwipeRight();
+        }
+      }, { passive: true });
+    }
+
+    /**
+     * =========================================================================
+     * ПРИВЯЗКА ВСЕХ СОБЫТИЙ
+     * =========================================================================
+     */
+    function bindEvents() {
+      // 1. Поиск (синхронизация десктопа и мобильного поля)
+      const searchDesktop = document.getElementById('searchInputDesktop');
+      const searchMobile = document.getElementById('searchInputMobile');
+      const clearDesktop = document.getElementById('clearSearchDesktop');
+      const clearMobile = document.getElementById('clearSearchMobile');
+
+      function handleSearch(val) {
+        state.searchQuery = val;
+        if (searchDesktop.value !== val) searchDesktop.value = val;
+        if (searchMobile.value !== val) searchMobile.value = val;
+        clearDesktop.classList.toggle('hidden', !val);
+        clearMobile.classList.toggle('hidden', !val);
+        renderCatalog();
+      }
+
+      searchDesktop.addEventListener('input', (e) => handleSearch(e.target.value));
+      searchMobile.addEventListener('input', (e) => handleSearch(e.target.value));
+      clearDesktop.addEventListener('click', () => { handleSearch(''); searchDesktop.focus(); });
+      clearMobile.addEventListener('click', () => { handleSearch(''); searchMobile.focus(); });
+
+      // 2. Фильтры
+      document.getElementById('inStockToggle').addEventListener('change', (e) => {
+        state.onlyInStock = e.target.checked;
+        renderCatalog();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.activeCategory = 'Все товары';
+        state.onlyInStock = false;
+        document.getElementById('inStockToggle').checked = false;
+        handleSearch('');
+        renderCategoryTabs();
+        renderCatalog();
+      });
+
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-category]');
+        if (!btn) return;
+        state.activeCategory = btn.dataset.category;
+        renderCategoryTabs();
+        renderCatalog();
+      });
+
+      // 3. Клики в сетке каталога
+      document.getElementById('catalogGrid').addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'select-variant') {
+          state.selectedVariant[el.dataset.group] = el.dataset.sku;
+          renderCatalog();
+        } else if (action === 'open-modal') {
+          openProductModal(el.dataset.group);
+        } else if (action === 'inc-cart') {
+          incrementCart(el.dataset.sku);
+        } else if (action === 'dec-cart') {
+          decrementCart(el.dataset.sku);
+        }
+      });
+
+      // 4. События внутри подробной карточки товара (Product Detail Modal)
+      document.getElementById('productModalBackdrop').addEventListener('click', closeProductModal);
+      document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal);
+      document.getElementById('closeProductModalMobileBtn').addEventListener('click', closeProductModal);
+      document.getElementById('modalGalleryPrev').addEventListener('click', () => setModalSlide(state.modalImageIndex - 1));
+      document.getElementById('modalGalleryNext').addEventListener('click', () => setModalSlide(state.modalImageIndex + 1));
+      document.getElementById('modalZoomBtn').addEventListener('click', openLightbox);
+      document.getElementById('modalMainImage').addEventListener('click', openLightbox);
+
+      document.getElementById('modalOpenCartQuickBtn').addEventListener('click', () => {
+        closeProductModal();
+        setTimeout(() => openCartDrawer('cart'), 210);
+      });
+
+      document.getElementById('productModalPanel').addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'modal-thumb') {
+          setModalSlide(parseInt(el.dataset.index, 10) || 0);
+        } else if (action === 'modal-select-variant') {
+          if (!state.modalGroupId) return;
+          state.selectedVariant[state.modalGroupId] = el.dataset.sku;
+          // При смене оттенка сбрасываем галерею на 1-е фото
+          state.modalImageIndex = 0;
+          renderCatalog();
+          renderProductModal();
+        } else if (action === 'inc-cart') {
+          incrementCart(el.dataset.sku);
+        } else if (action === 'dec-cart') {
+          decrementCart(el.dataset.sku);
+        }
+      });
+
+      // Свайпы для галереи модального окна и Lightbox
+      bindHorizontalSwipe(
+        document.getElementById('modalGalleryStage'),
+        () => setModalSlide(state.modalImageIndex + 1),
+        () => setModalSlide(state.modalImageIndex - 1)
+      );
+      bindHorizontalSwipe(
+        document.getElementById('lightboxStage'),
+        () => setModalSlide(state.modalImageIndex + 1),
+        () => setModalSlide(state.modalImageIndex - 1)
+      );
+
+      // 5. Lightbox события
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrevBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setModalSlide(state.modalImageIndex - 1);
+      });
+      document.getElementById('lightboxNextBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setModalSlide(state.modalImageIndex + 1);
+      });
+      document.getElementById('lightboxStage').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeLightbox();
+      });
+
+      // 6. Корзина и оформление заказа
+      document.getElementById('openCartBtn').addEventListener('click', () => openCartDrawer('cart'));
+      document.getElementById('mobileCartBarBtn').addEventListener('click', () => openCartDrawer('cart'));
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartDrawerBackdrop').addEventListener('click', closeCartDrawer);
+      document.getElementById('backToShopBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('goToCheckoutBtn').addEventListener('click', () => setDrawerStep('checkout'));
+      document.getElementById('backToCartBtn').addEventListener('click', () => setDrawerStep('cart'));
+
+      document.getElementById('cartItemsList').addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'inc-cart') incrementCart(el.dataset.sku);
+        else if (action === 'dec-cart') decrementCart(el.dataset.sku);
+        else if (action === 'remove-cart') setCartQty(el.dataset.sku, 0);
+        else if (action === 'cart-open-modal') {
+          const grpId = el.dataset.group;
+          const sku = el.dataset.sku;
+          closeCartDrawer();
+          setTimeout(() => openProductModal(grpId, sku), 280);
+        }
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        if (!state.clearConfirmPending) {
+          state.clearConfirmPending = true;
+          renderCartAndHeaders();
+        } else {
+          clearCart();
+          showToast('Корзина очищена');
+        }
+      });
+
+      document.getElementById('checkoutForm').addEventListener('submit', handleOrderSubmit);
+
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        if (copyTextToClipboard(state.lastOrderPlainText)) {
+          document.getElementById('copyOrderBtnText').textContent = 'Текст заказа скопирован';
+          showToast('Скопировано в буфер обмена');
+        }
+      });
+
+      // 7. Клавиатурная навигация (Escape, стрелки ← / → в галерее)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state.lightboxOpen) {
+            closeLightbox();
+          } else if (state.modalOpen) {
+            closeProductModal();
+          } else if (!document.getElementById('cartDrawer').classList.contains('translate-x-full')) {
+            closeCartDrawer();
+          }
+          return;
+        }
+
+        if (state.modalOpen || state.lightboxOpen) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setModalSlide(state.modalImageIndex - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setModalSlide(state.modalImageIndex + 1);
+          }
+        }
+      });
+    }
+
+    /**
+     * Инициализация приложения
+     */
+    async function initApp() {
+      // Применяем настройки из CONFIG
+      document.title = `${CONFIG.SHOP_NAME} — Расходные материалы для наращивания ресниц`;
+      document.getElementById('brandTitleHeader').textContent = CONFIG.SHOP_NAME.toUpperCase();
+      document.getElementById('heroFreeShippingPill').querySelector('span').textContent =
+        `Бесплатная доставка от ${formatPrice(CONFIG.FREE_SHIPPING_THRESHOLD)}`;
+
+      const tgUser = getTelegramUsername();
+      document.getElementById('footerTelegramLink').href = `https://t.me/${tgUser}`;
+      document.getElementById('footerTelegramLabel').textContent = `Telegram ${CONFIG.SUPPORT_TELEGRAM}`;
+
+      await loadCatalog();
+      loadCartFromStorage();
+      bindEvents();
+      updateAllUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
