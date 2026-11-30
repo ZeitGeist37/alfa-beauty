@@ -47,9 +47,9 @@
   <!-- ==================== ШАПКА САЙТА (STICKY HEADER) ==================== -->
   <header class="sticky top-0 z-40 bg-porcelain/90 backdrop-blur-md border-b border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-16 sm:h-[74px] flex items-center justify-between gap-3 sm:gap-6">
+      <div class="py-2.5 lg:py-0 lg:min-h-[74px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2.5 lg:gap-4">
         <!-- Логотип -->
-        <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <a href="#top" class="order-1 flex items-center gap-2.5 shrink-0 group focus:outline-none">
           <div class="w-9 h-9 rounded-full bg-charcoal text-white flex items-center justify-center text-xs font-display font-semibold tracking-wider transition-transform duration-200 group-hover:scale-105">
             AB
           </div>
@@ -63,37 +63,35 @@
           </div>
         </a>
 
-        <!-- Живой поиск (Десктоп) -->
-        <div class="hidden md:flex flex-1 max-w-lg relative">
-          <svg class="w-4 h-4 text-taupe absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            id="searchInputDesktop"
-            type="text"
-            placeholder="Поиск по названию, цвету, артикулу SKU или описанию..."
-            autocomplete="off"
-            class="w-full bg-surface border border-hairline rounded-full pl-11 pr-9 py-2.5 text-sm text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-charcoal transition-colors"
-          />
-          <button
-            id="clearSearchDesktop"
-            type="button"
-            aria-label="Очистить поиск"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-studio text-taupe hover:text-charcoal flex items-center justify-center transition-colors"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        <!-- Блок преимуществ вместо поиска -->
+        <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-start lg:justify-center gap-1.5 sm:gap-2">
+          <a href="#delivery" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-hairline hover:border-charcoal/40 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs text-charcoal transition-colors">
+            <svg class="w-3.5 h-3.5 text-taupe shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3V7zm11 3h4l3 3v4h-7v-7z" />
+              <circle cx="7.5" cy="17.5" r="1.5" />
+              <circle cx="17.5" cy="17.5" r="1.5" />
             </svg>
-          </button>
-        </div>
-
-        <!-- Правая часть: Ссылка доставки + Кнопка корзины -->
-        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-          <a href="#delivery" class="hidden lg:inline-flex text-xs font-medium text-taupe hover:text-charcoal transition-colors px-2 py-1">
-            Доставка РФ и СНГ
+            <span>Доставка РФ и СНГ</span>
           </a>
 
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-hairline px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs text-charcoal">
+            <svg class="w-3.5 h-3.5 text-taupe shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+            <span>Сборка за 24 часа</span>
+          </div>
+
+          <div id="heroFreeShippingPill" class="inline-flex items-center gap-1.5 rounded-full bg-sage px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-sageText">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Бесплатная доставка от 3 500 ₽</span>
+          </div>
+        </div>
+
+        <!-- Правая часть: Кнопка корзины -->
+        <div class="order-2 lg:order-3 flex items-center shrink-0">
           <button
             id="openCartBtn"
             type="button"
@@ -110,33 +108,6 @@
               >0</span>
             </span>
             <span id="headerCartTotal" class="tabular-nums">Корзина</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Живой поиск (Мобильный) -->
-      <div class="md:hidden pb-3">
-        <div class="relative">
-          <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            id="searchInputMobile"
-            type="text"
-            placeholder="Найти патчи, щёточки, цвет, SKU..."
-            autocomplete="off"
-            class="w-full bg-surface border border-hairline rounded-full pl-10 pr-9 py-2.5 text-sm text-charcoal placeholder:text-taupe/70 focus:outline-none focus:border-charcoal transition-colors"
-          />
-          <button
-            id="clearSearchMobile"
-            type="button"
-            aria-label="Очистить поиск"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-studio text-taupe flex items-center justify-center"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
-            </svg>
           </button>
         </div>
       </div>
@@ -159,34 +130,6 @@
             Выбирайте оттенки прямо в каталоге или откройте карточку товара, чтобы рассмотреть детали, галерею и характеристики.
           </p>
         </div>
-
-        <!-- Компактная полоса преимуществ -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2.5">
-          <div class="inline-flex items-center gap-2 rounded-2xl bg-porcelain border border-hairline px-3.5 py-2.5 text-xs text-charcoal">
-            <svg class="w-4 h-4 text-taupe shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3V7zm11 3h4l3 3v4h-7v-7z" />
-              <circle cx="7.5" cy="17.5" r="1.5" />
-              <circle cx="17.5" cy="17.5" r="1.5" />
-            </svg>
-            <span>Доставка РФ и СНГ</span>
-          </div>
-          <div class="inline-flex items-center gap-2 rounded-2xl bg-porcelain border border-hairline px-3.5 py-2.5 text-xs text-charcoal">
-            <svg class="w-4 h-4 text-taupe shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
-            </svg>
-            <span>Сборка за 24 часа</span>
-          </div>
-          <div id="heroFreeShippingPill" class="inline-flex items-center gap-2 rounded-2xl bg-sage px-3.5 py-2.5 text-xs font-medium text-sageText">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <span>Бесплатная доставка от 3 500 ₽</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ==================== КАТАЛОГ И ФИЛЬТРЫ ==================== -->
   <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
@@ -2933,25 +2876,11 @@
      * =========================================================================
      */
     function bindEvents() {
-      // 1. Поиск (синхронизация десктопа и мобильного поля)
-      const searchDesktop = document.getElementById('searchInputDesktop');
-      const searchMobile = document.getElementById('searchInputMobile');
-      const clearDesktop = document.getElementById('clearSearchDesktop');
-      const clearMobile = document.getElementById('clearSearchMobile');
-
+            // 1. Поиск (отключён)
       function handleSearch(val) {
-        state.searchQuery = val;
-        if (searchDesktop.value !== val) searchDesktop.value = val;
-        if (searchMobile.value !== val) searchMobile.value = val;
-        clearDesktop.classList.toggle('hidden', !val);
-        clearMobile.classList.toggle('hidden', !val);
+        state.searchQuery = val || '';
         renderCatalog();
       }
-
-      searchDesktop.addEventListener('input', (e) => handleSearch(e.target.value));
-      searchMobile.addEventListener('input', (e) => handleSearch(e.target.value));
-      clearDesktop.addEventListener('click', () => { handleSearch(''); searchDesktop.focus(); });
-      clearMobile.addEventListener('click', () => { handleSearch(''); searchMobile.focus(); });
 
       // 2. Фильтры
       document.getElementById('inStockToggle').addEventListener('change', (e) => {
